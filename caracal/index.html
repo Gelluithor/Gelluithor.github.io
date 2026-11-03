@@ -176,7 +176,7 @@
       </div>
       <div class="cols">
         <div class="group">
-          <h3><small>Recommended</small>Docker, set up by CARACAL Fleet</h3>
+          <h3><small>Recommended for more screens</small>Docker, set up by CARACAL Fleet</h3>
           <p>Fleet installs Docker, the display and CARACAL for you: from a zero-touch SD card, over SSH, or with one
             command on a running Raspberry Pi OS, DietPi, Debian, Ubuntu or Alpine. Fleet runs on any Docker host,
             the same Pi included.</p>
@@ -188,14 +188,14 @@
           <a class="btn" href="../fleet/index.html">See CARACAL Fleet</a>
         </div>
         <div class="group">
-          <h3><small>Without Fleet</small>Docker by hand</h3>
-          <p>On Raspberry Pi OS Lite (64-bit) or DietPi: install Docker, prepare the user and the X display, copy
-            <code>compose.yml</code> and <code>.env</code> to <code>/opt/caracal-node</code> and start it.</p>
+          <h3><small>One screen, without Fleet</small>Docker in one command</h3>
+          <p>On Raspberry Pi OS Lite (64-bit), DietPi, Debian or Ubuntu. Installs Docker, the display and the CARACAL
+            containers, then open <code>http://device:8080</code>. The screen can join Fleet later.</p>
           <div class="cmd">
-            <header><span>Last step</span><button type="button" data-copy="manual">Copy</button></header>
-            <pre id="manual"><span class="p">$ </span>cd /opt/caracal-node &amp;&amp; sudo docker compose up -d</pre>
+            <header><span>Raspberry Pi OS</span><button type="button" data-copy="docker1">Copy</button></header>
+            <pre id="docker1"><span class="p">$ </span>curl -fsSL https://raw.githubusercontent.com/Gelluithor/Caracal/main/docker/install.sh | sudo bash</pre>
           </div>
-          <a class="btn" href="https://github.com/Gelluithor/Caracal/blob/main/docker/README.md">Step-by-step guide</a>
+          <a class="btn" href="https://github.com/Gelluithor/Caracal/blob/main/docker/README.md">Docker guide</a>
         </div>
         <div class="group">
           <h3><small>Without Docker</small>Classic install</h3>
@@ -216,19 +216,17 @@
       <div class="box">
         <div>
           <h2>Got a Pi and a TV?</h2>
-          <p>Start CARACAL Fleet on any Docker host, prepare an SD card for the Pi in Fleet and power it on. The screen
-            installs CARACAL on Docker by itself and shows up in Fleet with its playlist.</p>
+          <p>Flash Raspberry Pi OS Lite (64-bit), run one command and open the admin in your browser. More screens
+            later? Each one joins CARACAL Fleet without reinstalling.</p>
           <div class="actions">
-            <a class="btn primary" href="../fleet/index.html#zero-touch">Zero-touch SD card</a>
-            <a class="btn" href="https://github.com/Gelluithor/Caracal/blob/main/docs/NOTIFICATIONS.md">Notifications guide</a>
+            <a class="btn primary" href="https://github.com/Gelluithor/Caracal">Get CARACAL</a>
+            <a class="btn" href="../fleet/index.html#zero-touch">Zero-touch SD cards</a>
           </div>
         </div>
         <div class="cmd">
-          <header><span>Start Fleet</span><button type="button" data-copy="end">Copy</button></header>
-          <pre id="end"><span class="p">$ </span>mkdir caracal-fleet &amp;&amp; cd caracal-fleet
-<span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/compose.yml
-<span class="p">$ </span>docker compose up -d
-<span class="c"># then Add device → Prepare SD card</span></pre>
+          <header><span>Install on Docker</span><button type="button" data-copy="end">Copy</button></header>
+          <pre id="end"><span class="p">$ </span>curl -fsSL https://raw.githubusercontent.com/Gelluithor/Caracal/main/docker/install.sh | sudo bash
+<span class="c"># then open http://&lt;device-ip&gt;:8080</span></pre>
         </div>
       </div>
     </div>
