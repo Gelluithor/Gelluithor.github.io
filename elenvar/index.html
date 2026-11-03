@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elenvar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Self-hosted central management and monitoring for Hikvision NVRs and cameras: live view from many recorders, a recordings timeline and alerts when a camera goes dark. Docker, GPL-3.0.">
+<meta property="og:title" content="Elenvar: one web page for every Hikvision NVR">
+<meta property="og:description" content="Live view from many NVRs in one grid, recordings you can click through, alerts when a camera that matters goes dark. Self-hosted with docker compose.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0f16'/%3E%3Cpath d='M4 16c4-6 20-6 24 0-4 6-20 6-24 0z' fill='none' stroke='%23d9b25c' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23d9b25c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Layout: a monitoring console. Wide-set capitals like a recorder's on-screen display, brass accent of the brand
+   on night navy; the live grid demo first, then the four jobs, the hardware-free demo, NVR preparation, roles and
+   security with its limits. */
+:root {
+  --bg: #f3f4f6; --surface: #ffffff; --ink: #101c2f; --muted: #556074; --line: #d9dee6;
+  --accent: #9c7417; --on-accent: #0a0f16;
+  --screen: #0a0f16; --screen-ink: #e8eaee; --screen-muted: #8b95a6;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display-case: uppercase; --display-track: .06em; --display-weight: 800;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0a0f16; --surface: #111925; --ink: #e8eaee; --muted: #98a2b3; --line: #1f2a3a; --accent: #d9b25c; --screen: #0e1420; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0a0f16; --surface: #111925; --ink: #e8eaee; --muted: #98a2b3; --line: #1f2a3a; --accent: #d9b25c; --screen: #0e1420; color-scheme: dark; }
+
+h1, h2, h3, .mark { font-stretch: 125%; }
+.hero h1 { font-size: clamp(36px, 6.2vw, 76px); line-height: 1; max-width: 18ch; }
+.btn.primary { color: #0a0f16; background: #d9b25c; border-color: #d9b25c; }
+.closing .btn.primary { background: #d9b25c; border-color: #d9b25c; }
+.osd { display: flex; flex-wrap: wrap; gap: 8px 18px; font: 600 12px/1 var(--mono); letter-spacing: .08em; color: var(--screen-muted); padding: 2px 6px 10px; }
+.osd .rec { color: #ff6961; }
+.osd .ok { color: #30d158; }
+.demo { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(24px, 4vw, 40px); }
+.demo .split { gap: 32px; }
+.diagram { background: var(--screen); border-radius: 14px; overflow-x: auto; padding: 24px; }
+.diagram pre { margin: 0; color: var(--screen-ink); font: 400 13px/1.6 var(--mono); min-width: 860px; }
+.diagram .g { color: #d9b25c; } .diagram .d { color: var(--screen-muted); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a0f16"/><path d="M4 16c4-6 20-6 24 0-4 6-20 6-24 0z" fill="none" stroke="#d9b25c" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="#d9b25c"/></svg>Elenvar</a>
+    <nav aria-label="Page">
+      <a href="#features">Features</a>
+      <a href="#demo">Try it</a>
+      <a href="#prepare">Preparing an NVR</a>
+      <a href="#security">Security</a>
+      <a href="#start">Install</a>
+      <a href="../index.html">All projects</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Hikvision NVRs, DVRs and IP cameras · self-hosted</p>
+      <h1>Every recorder you look after, <em>one web page.</em></h1>
+      <p class="lead">Live view from many NVRs in one grid, a recordings timeline you can click through, and
+        <strong>an alert the moment a camera that matters goes dark.</strong> No vendor app on every computer, no port
+        forwarding to each recorder.</p>
+      <div class="actions">
+        <a class="btn primary" href="#start">Install with Docker</a>
+        <a class="btn" href="#demo">Try the demo, no NVR needed</a>
+        <a class="btn" href="https://github.com/Gelluithor/Elenvar"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+      </div>
+      <ul class="facts">
+        <li><span>Latest</span><b>1.2.0</b></li>
+        <li><span>Talks</span><b>ISAPI · RTSP</b></li>
+        <li><span>Server</span><b>Docker · amd64, arm64</b></li>
+        <li><span>Interface</span><b>English · Czech</b></li>
+        <li><span>License</span><b>GPL-3.0</b></li>
+      </ul>
+    </div>
+    <div class="wrap showcase">
+      <figure class="monitor">
+        <div class="osd" aria-hidden="true"><span class="rec">● REC</span><span>CH01–CH16</span><span class="ok">3 NVR ONLINE</span><span>ELENVAR · LIVE</span></div>
+        <img src="https://raw.githubusercontent.com/Gelluithor/Elenvar/main/docs/demo.gif" width="1120" height="700"
+             alt="Elenvar in action: sign-in, the overview, live view from four cameras, an enlarged camera, device detail, the recordings timeline, monitoring and settings">
+        <figcaption>Overview, live view from four cameras, an enlarged camera, the recordings timeline and monitoring.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Four jobs, one place</h2>
+        <p>For whoever looks after the cameras of an office, a school, a few shops or a homelab, with more than one
+          recorder and no time to log in to each.</p>
+      </div>
+      <div class="cols">
+        <div class="group">
+          <h3>Watch</h3>
+          <ul class="list">
+            <li><b>1, 4, 9 or 16 tiles</b> with cameras from any device; drag a camera into a tile, double-click to enlarge.</li>
+            <li><b>Substream in the grid,</b> main stream when enlarged, chosen automatically.</li>
+            <li><b>H.265 cameras</b> converted to H.264 when the browser can't play them.</li>
+            <li><b>Rotated cameras</b> turned by 90, 180 or 270 degrees everywhere.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Find</h3>
+          <ul class="list">
+            <li><b>Recordings timeline</b> per camera and day, with continuous recording, motion and alarms told apart.</li>
+            <li><b>Playback from any moment,</b> skip 30 seconds, pause and continue.</li>
+            <li><b>Downloads</b> of any segment straight from the NVR.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Know</h3>
+          <ul class="list">
+            <li><b>Every minute:</b> availability of each NVR, each camera, the disks and the drift of the device clock.</li>
+            <li><b>Alerts</b> by e-mail or webhook to Slack, Discord, Mattermost or Home Assistant, in Czech or English.</li>
+            <li><b>No false alarms:</b> reported only after a number of failed checks you choose.</li>
+            <li><b>Event history</b> with acknowledgements.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Manage</h3>
+          <ul class="list">
+            <li><b>Cameras discovered</b> automatically, with a connection test before saving.</li>
+            <li><b>Stream settings:</b> codec, resolution, frame rate, bitrate and GOP, within what the camera supports.</li>
+            <li><b>Your own camera names</b> while the NVR keeps its own.</li>
+            <li><b>Remote restart,</b> model, firmware, serial number and disks at a glance.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Made for real installations</p>
+        <h2>Old firmware and wrong passwords are handled</h2>
+        <p>Some older Hikvision firmware offers RTSP sign-in in a way a direct connection can't use. Elenvar detects it
+          and reads the video through FFmpeg instead, and <i>Test video</i> shows what a device offers.</p>
+        <p>When an NVR rejects the login, Elenvar stops asking until the credentials are fixed, so the recorder doesn't
+          lock the account or your server's address. After a camera or network outage it reconnects by itself.</p>
+      </div>
+      <div class="diagram" role="img" aria-label="The browser talks HTTPS to Caddy or Traefik, then to the Elenvar app. The app talks ISAPI to the NVRs and go2rtc reads RTSP from them. Live video goes back to the browser over WebSocket.">
+<pre><span class="d">browser</span> ──HTTPS──▶ Caddy or Traefik ──▶ <span class="g">Elenvar app</span> <span class="d">(FastAPI + React, SQLite)</span>
+                                          │    │
+             live view, playback ◀────────┘    │ ISAPI: status, cameras,
+             over WebSocket (MSE)              │ disks, recordings, restart
+                  │                            ▼
+                go2rtc ─────────RTSP─────────▶ NVR / DVR / IP camera</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="demo">
+    <div class="wrap">
+      <div class="demo">
+        <div class="split">
+          <div>
+            <p class="eyebrow">Try it without hardware</p>
+            <h2>Three simulated NVRs and ten cameras</h2>
+            <p>The demo runs on your own computer with sample data, one of the recorders on older firmware, and without
+              mandatory two-factor sign-in. It is separate from a real installation.</p>
+          </div>
+          <div>
+            <div class="cmd">
+              <header><span>Run the demo</span><button type="button" data-copy="demo-cmd">Copy</button></header>
+              <pre id="demo-cmd"><span class="p">$ </span>git clone https://github.com/Gelluithor/Elenvar.git &amp;&amp; cd Elenvar
+<span class="p">$ </span>dev/demo.sh
+<span class="c"># http://localhost:8080, sign in as admin / Elenvar-Demo-2026</span>
+<span class="p">$ </span>dev/demo.sh down    <span class="c"># stop it and delete its data</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="prepare">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Before you add a recorder</p>
+        <h2>Preparing a Hikvision NVR</h2>
+        <p>Works with NVRs, DVRs and standalone IP cameras that offer ISAPI. On analog DVR channels only device
+          availability and disks are monitored, because ISAPI can't report their state reliably.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Enable ISAPI</b><span>Configuration → Network → Advanced → Integration Protocol.</span></li>
+        <li><b>Create a user for Elenvar</b><span>With remote live view and playback; add parameter configuration and reboot to change streams and restart.</span></li>
+        <li><b>Keep digest authentication</b><span>Basic works too.</span></li>
+        <li><b>Set the substream to H.264</b><span>Right in Elenvar under the device's <i>Stream</i>, or turn on conversion for the device.</span></li>
+        <li><b>Open the network</b><span>The server must reach the NVR on HTTP (80 or 443) and RTSP (554).</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="security">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Security</h2>
+        <p>Camera systems are a favourite target, so the defaults are strict and the limits are written down.</p>
+      </div>
+      <div class="cols">
+        <div class="group">
+          <h3>Sign-in</h3>
+          <ul class="list">
+            <li><b>TOTP two-factor</b> required by default, ten one-time recovery codes.</li>
+            <li><b>Argon2id</b> passwords of at least 12 characters.</li>
+            <li><b>Lockout</b> for 15 minutes after 5 failed attempts.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Data</h3>
+          <ul class="list">
+            <li><b>NVR passwords encrypted</b> and never sent to the browser.</li>
+            <li><b>Viewers and operators</b> don't even see device addresses.</li>
+            <li><b>Audit log</b> of sign-ins, settings, playback, downloads and updates.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Containers</h3>
+          <ul class="list">
+            <li><b>Unprivileged app</b> with dropped capabilities and read-only file systems.</li>
+            <li><b>Only the reverse proxy</b> is exposed; go2rtc stays on an internal network.</li>
+            <li><b>Known limit:</b> the optional updater has the Docker socket. Remove it and update with <code>git pull</code> if you prefer.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="table" style="margin-top:40px">
+        <table>
+          <thead><tr><th>Role</th><th>Can</th></tr></thead>
+          <tbody>
+            <tr><td>viewer</td><td class="muted">overview, live view, monitoring and events</td></tr>
+            <tr><td>operator</td><td class="muted">+ play and download recordings, acknowledge events, rotate camera pictures</td></tr>
+            <tr><td>admin</td><td class="muted">everything: devices, stream settings, restarts, users, settings, audit log, updates</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="start">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <h2>Running in five minutes</h2>
+          <p>Set <code>ELENVAR_DOMAIN</code> in <code>.env</code>, start it and sign in as <code>admin</code> with the
+            password from the log. Caddy issues the certificate; Traefik works too.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/Gelluithor/Elenvar#quick-start">Full guide</a>
+            <a class="btn" href="https://github.com/Gelluithor/Elenvar/releases/latest">Release notes</a>
+          </div>
+        </div>
+        <div class="cmd">
+          <header><span>Quick start</span><button type="button" data-copy="start-cmd">Copy</button></header>
+          <pre id="start-cmd"><span class="p">$ </span>git clone https://github.com/Gelluithor/Elenvar.git &amp;&amp; cd Elenvar
+<span class="p">$ </span>cp .env.example .env
+<span class="p">$ </span>docker compose pull &amp;&amp; docker compose up -d
+<span class="p">$ </span>docker compose logs app | grep -A3 "Administrator account"</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span>Elenvar is free software under GPL-3.0, by <a href="../index.html">Gelluithor</a>. Not affiliated with Hikvision.</span>
+      <span>Your recorder misbehaves? An <a href="https://github.com/Gelluithor/Elenvar/issues">issue</a> with the model and firmware helps.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

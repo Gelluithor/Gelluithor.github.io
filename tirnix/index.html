@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tirnix</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A lightweight terminal UI for monitoring and diagnosing Linux systems. It shows what is happening, explains what it likely means, and tells you how to check. One 1.5 MB static binary.">
+<meta property="og:title" content="Tirnix: a Linux TUI that tells you why">
+<meta property="og:description" content="htop tells you the CPU is at 100 %. Tirnix tells you it stayed there, which processes did it, what usually causes that and how to verify. Static binary, no root, no daemon.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githubusercontent.com/Gelluithor/Tirnix/main/docs/assets/logo.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1424'/%3E%3Cpolyline points='4,17 10,17 13,10 17,24 20,14 23,17 28,17' fill='none' stroke='%234ade80' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Layout: a terminal session. Deliberately dark in every theme, like the tool itself; the hero is real
+   `tirnix report` output, then the finding anatomy, the eight screens, measured overhead and installation.
+   Pulse gradient of the logo (cyan, green, yellow) used once, as the hero rule. */
+:root {
+  --bg: #0b0e18; --surface: #111627; --ink: #e2e8f0; --muted: #8b97b0; --line: #222a44;
+  --accent: #4ade80; --on-accent: #06210f;
+  --screen: #0f1424; --screen-ink: #e2e8f0; --screen-muted: #7c89a8;
+  --cyan: #22d3ee; --yellow: #facc15; --red: #f87171;
+  --display: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display-case: none; --display-track: -.02em; --display-weight: 800;
+  color-scheme: dark;
+}
+.hero h1 { font-size: clamp(32px, 5.4vw, 64px); line-height: 1.08; max-width: 22ch; }
+.hero h1 .strike { color: var(--muted); font-weight: 400; }
+.pulse { height: 3px; border: 0; margin: 0 0 28px; width: min(320px, 60%); background: linear-gradient(90deg, var(--cyan), var(--accent) 55%, var(--yellow)); border-radius: 2px; }
+.group h3 { border-top-color: var(--line); }
+.term { background: var(--screen); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.term .title { display: flex; gap: 7px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); font: 400 12px/1 var(--mono); color: var(--screen-muted); }
+.term .title i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.term .title span { margin-left: 8px; }
+.term pre { margin: 0; padding: 18px; overflow-x: auto; font: 400 13.5px/1.65 var(--mono); color: var(--screen-ink); }
+.term .k { color: var(--screen-muted); }
+.term .warn { color: var(--yellow); font-weight: 600; }
+.term .g { color: var(--accent); }
+.term .cy { color: var(--cyan); }
+.anatomy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+@media (max-width: 760px) { .anatomy { grid-template-columns: minmax(0, 1fr); } }
+.anatomy div { padding: 24px; border-right: 1px solid var(--line); background: var(--surface); }
+.anatomy div:last-child { border-right: 0; }
+@media (max-width: 760px) { .anatomy div { border-right: 0; border-bottom: 1px solid var(--line); } .anatomy div:last-child { border-bottom: 0; } }
+.anatomy b { display: block; font: 600 13px/1 var(--mono); margin-bottom: 12px; }
+.anatomy .m b { color: var(--cyan); } .anatomy .h b { color: var(--yellow); } .anatomy .v b { color: var(--accent); }
+.anatomy p { margin: 0; color: var(--muted); }
+kbd { font: 600 13px/1 var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 3px 7px; background: var(--surface); color: var(--ink); }
+.btn.primary { color: var(--on-accent); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0f1424" stroke="#334066"/><polyline points="4,17 10,17 13,10 17,24 20,14 23,17 28,17" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>tirnix</a>
+    <nav aria-label="Page">
+      <a href="#findings">Findings</a>
+      <a href="#screens">Screens</a>
+      <a href="#overhead">Overhead</a>
+      <a href="#install">Install</a>
+      <a href="../index.html">All projects</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Linux monitoring and diagnostics · terminal UI</p>
+      <h1><span class="strike">CPU at 100 %.</span> Tirnix tells you why, and how to check.</h1>
+      <hr class="pulse">
+      <p class="lead">It shows that the load <strong>stayed</strong> high for 30 seconds, which processes did it, what
+        usually causes that and which commands confirm it, while keeping measured facts and guesses apart.
+        <strong>One 1.5 MB static binary.</strong> No root, no daemon, no telemetry.</p>
+      <div class="actions">
+        <a class="btn primary" href="#install">Install</a>
+        <a class="btn" href="https://github.com/Gelluithor/Tirnix"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+      </div>
+      <ul class="facts">
+        <li><span>Latest</span><b>0.2.0</b></li>
+        <li><span>Binary</span><b>~1.5 MB, static (musl)</b></li>
+        <li><span>Arch</span><b>x86_64 · aarch64</b></li>
+        <li><span>Packages</span><b>.deb · .rpm</b></li>
+        <li><span>License</span><b>GPL-3.0-or-later</b></li>
+      </ul>
+    </div>
+    <div class="wrap showcase">
+      <div class="term">
+        <div class="title"><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--accent)"></i><span>ssh web01 · tirnix report</span></div>
+<pre><span class="g">$</span> tirnix report
+<span class="k">CPU   </span>   100% busy (user 100%, system 0.0%, iowait 0.0%, steal 0.0%)
+<span class="k">Load  </span>   3.45 1.27 0.52
+<span class="k">Memory</span>   823 MiB used of 3.82 GiB (3.02 GiB available)
+<span class="k">…</span>
+<span class="warn">[WARN]</span> Filesystem /data is 94% full
+  <span class="cy">measured:</span> 9.44 MiB used, 572 KiB available of 10.0 MiB (tmpfs on tmpfs).
+  <span class="warn">possible cause:</span> Growing log files or journals.
+  <span class="k">…</span>
+  <span class="g">verify:</span> du -xh --max-depth=2 /data 2&gt;/dev/null | sort -h | tail -20</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="findings">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Every finding has three parts</h2>
+        <p>Rate-based rules need a sustained condition, so a single spike doesn't raise an alarm.</p>
+      </div>
+      <div class="anatomy">
+        <div class="m"><b>measured</b><p>What the kernel actually reports, with numbers. A missing source shows as <code>n/a</code>, never an estimate.</p></div>
+        <div class="h"><b>possible cause</b><p>What usually leads to this, marked plainly as a hypothesis.</p></div>
+        <div class="v"><b>verify</b><p>The commands that confirm or rule it out, ready to paste.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>It finds the source, not just the symptom</h2>
+      </div>
+      <div class="cols">
+        <div class="group"><h3>Packet drops</h3><p style="color:var(--muted);margin:0">Traced to the UDP socket, the listen queue, the NIC ring, the CPU backlog or the conntrack table, and to the process behind it.</p></div>
+        <div class="group"><h3>A full disk</h3><p style="color:var(--muted);margin:0">Names deleted files that are still held open and the processes writing to the disk.</p></div>
+        <div class="group"><h3>Slow leaks</h3><p style="color:var(--muted);margin:0">Processes that keep growing are flagged as leak candidates.</p></div>
+        <div class="group"><h3>Blocked tasks</h3><p style="color:var(--muted);margin:0">Says whether they wait for NFS, the disk or a journal.</p></div>
+      </div>
+      <figure class="monitor" style="margin-top:56px">
+        <div class="bar">tirnix · overview, processes, diagnostics, history</div>
+        <img src="https://raw.githubusercontent.com/Gelluithor/Tirnix/main/docs/assets/demo.gif" loading="lazy" width="1240" height="720"
+             alt="Tirnix demo: overview, processes, diagnostics with findings, history and settings">
+        <figcaption>Recorded in a Linux container with CPU burners, a 97 % full tmpfs and 30 zombie processes.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="screens">
+    <div class="wrap split">
+      <div>
+        <h2>Eight screens, one key each</h2>
+        <p>Works over SSH, in small terminals, without root. ASCII fallback for non-UTF-8 locales and <code>NO_COLOR</code>
+          support. The footer always lists the keys of the current screen.</p>
+        <p><kbd>p</kbd> pauses, <kbd>+</kbd> <kbd>-</kbd> change the refresh rate, <kbd>?</kbd> shows all keys, <kbd>q</kbd> quits.</p>
+      </div>
+      <div class="table">
+        <table>
+          <thead><tr><th>Key</th><th>Screen</th><th>What you get</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>1</kbd></td><td>Overview</td><td class="muted">CPU, memory, swap, load, disk and network, TCP, fullest filesystem, findings, top processes</td></tr>
+            <tr><td><kbd>2</kbd></td><td>CPU &amp; Memory</td><td class="muted">per-core usage, PSI, swap, major faults, OOM kills</td></tr>
+            <tr><td><kbd>3</kbd></td><td>Disks</td><td class="muted">throughput, IOPS, await, utilisation, space and inodes</td></tr>
+            <tr><td><kbd>4</kbd></td><td>Processes</td><td class="muted">sortable, with disk I/O and full command line, filter</td></tr>
+            <tr><td><kbd>5</kbd></td><td>Network</td><td class="muted">errors, drops, retransmissions, drop analysis</td></tr>
+            <tr><td><kbd>6</kbd></td><td>Diagnostics</td><td class="muted">findings, data source coverage, active checks</td></tr>
+            <tr><td><kbd>7</kbd></td><td>History</td><td class="muted">any metric from 1 hour to 30 days, compared with the previous period</td></tr>
+            <tr><td><kbd>8</kbd></td><td>Settings</td><td class="muted">refresh, background logging, retention, size limit</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="overhead">
+    <div class="wrap split">
+      <div>
+        <h2>Lighter than the problem it finds</h2>
+        <p>Measured on Linux 7.0, aarch64 with 8 CPUs, in a container with about 300 processes, 60 seconds each.</p>
+        <p>The optional logger keeps sampling after you close the TUI, with retention and a size limit: about
+          4.6 MiB a day at the default 10-second interval. Its systemd unit rates 1.1 in
+          <code>systemd-analyze security</code>.</p>
+      </div>
+      <div class="table">
+        <table>
+          <thead><tr><th>Mode</th><th>CPU, one core</th><th>Memory</th></tr></thead>
+          <tbody>
+            <tr><td>TUI, Overview, 2 s</td><td>0.6 %</td><td>2.1 MiB</td></tr>
+            <tr><td>TUI, Processes, 2 s</td><td>0.8 %</td><td>2.2 MiB</td></tr>
+            <tr><td>Logger, 10 s</td><td>0.05 %</td><td>1.5 MiB</td></tr>
+            <tr><td>Logger, 1 s</td><td>0.23 %</td><td>1.5 MiB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Install</h2>
+        <p>Runs on any Linux distribution: tested on Debian 12, Ubuntu 24.04, Fedora 42 and Alpine 3.22. Kernel 4.20 or
+          newer recommended for pressure stall information.</p>
+      </div>
+      <div class="cols">
+        <div class="group">
+          <h3>Install script</h3>
+          <p style="color:var(--muted)">Verifies the download against the release's <code>SHA256SUMS</code> and installs one file, <code>~/.local/bin/tirnix</code>. Read it first if you like.</p>
+          <div class="cmd">
+            <header><span>No root needed</span><button type="button" data-copy="script">Copy</button></header>
+            <pre id="script"><span class="p">$ </span>curl -fsSL https://raw.githubusercontent.com/Gelluithor/Tirnix/main/install.sh | sh</pre>
+          </div>
+        </div>
+        <div class="group">
+          <h3>Packages</h3>
+          <p style="color:var(--muted)">From the releases page. They install the binary and optional systemd units. No service is started.</p>
+          <div class="cmd">
+            <header><span>Debian, Ubuntu · Fedora, RHEL</span><button type="button" data-copy="pkg">Copy</button></header>
+            <pre id="pkg"><span class="p">$ </span>sudo apt install ./tirnix_0.2.0-1_amd64.deb
+<span class="p">$ </span>sudo dnf install ./tirnix-0.2.0-1.x86_64.rpm</pre>
+          </div>
+        </div>
+        <div class="group">
+          <h3>From source</h3>
+          <p style="color:var(--muted)">Rust 1.88 or newer. Other architectures build fine.</p>
+          <div class="cmd">
+            <header><span>cargo</span><button type="button" data-copy="src">Copy</button></header>
+            <pre id="src"><span class="p">$ </span>git clone https://github.com/Gelluithor/Tirnix &amp;&amp; cd Tirnix
+<span class="p">$ </span>cargo build --release</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <h2>Next time a server feels slow</h2>
+          <p>Run <code>tirnix</code> before you start guessing. Or put <code>tirnix report --seconds 30</code> into a
+            script and get the findings as text.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/Gelluithor/Tirnix/releases/latest">Download 0.2.0</a>
+            <a class="btn" href="https://github.com/Gelluithor/Tirnix/blob/main/docs/DIAGNOSTICS.md">All diagnostic rules</a>
+          </div>
+        </div>
+        <div class="term">
+          <div class="title"><i style="background:var(--red)"></i><i style="background:var(--yellow)"></i><i style="background:var(--accent)"></i><span>usage</span></div>
+<pre><span class="g">$</span> tirnix                      <span class="k"># interactive TUI</span>
+<span class="g">$</span> tirnix report --seconds 30  <span class="k"># summary and findings</span>
+<span class="g">$</span> tirnix logger start         <span class="k"># keep history</span>
+<span class="g">$</span> tirnix export --since 24h --format csv</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span>Tirnix is free software under GPL-3.0-or-later, by <a href="../index.html">Gelluithor</a>.</span>
+      <span>A diagnosis you'd want it to make? <a href="https://github.com/Gelluithor/Tirnix/issues">Open an issue</a>.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

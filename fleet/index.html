@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CARACAL Fleet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Self-hosted central management for Raspberry Pi digital signage: monitoring, playlists, schedules and zero-touch installation of every screen. One docker compose up.">
+<meta property="og:title" content="CARACAL Fleet">
+<meta property="og:description" content="Run every signage screen from one place: zero-touch SD cards, schedules, widgets, alerts when a screen dies. Self-hosted, GPL-3.0.">
+<meta property="og:type" content="website">
+<link rel="icon" href="https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/docs/brand/caracal.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Layout: control-room page. Hero thesis and the screen wall demo, then what Fleet does in four groups, the
+   zero-touch sequence, the wiring diagram, integrations, API, roles and security. Signal orange of the brand. */
+:root {
+  --bg: #f4f6fa; --surface: #ffffff; --ink: #0b0e14; --muted: #586174; --line: #dce1ea;
+  --accent: #e8780a; --on-accent: #1a0d00;
+  --screen: #0b0e14; --screen-ink: #e6eaf1; --screen-muted: #8b95a8;
+  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display-case: uppercase; --display-track: .01em; --display-weight: 800;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b0e14; --surface: #121722; --ink: #e8ecf3; --muted: #9aa3b5; --line: #222a39; --accent: #f98a12; --screen: #141a26; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b0e14; --surface: #121722; --ink: #e8ecf3; --muted: #9aa3b5; --line: #222a39; --accent: #f98a12; --screen: #141a26; color-scheme: dark; }
+
+.diagram { background: var(--screen); border-radius: 14px; overflow-x: auto; padding: 24px; }
+.diagram pre { margin: 0; color: var(--screen-ink); font: 400 13px/1.6 var(--mono); min-width: 820px; }
+.diagram .o { color: #f98a12; } .diagram .d { color: var(--screen-muted); }
+.chipgroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; }
+.chipgroups h3 { font-size: 22px; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#"><img src="https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/docs/brand/caracal.svg" alt="" width="28" height="28">CARACAL Fleet</a>
+    <nav aria-label="Page">
+      <a href="#features">Features</a>
+      <a href="#zero-touch">Zero-touch</a>
+      <a href="#api">API</a>
+      <a href="#security">Security</a>
+      <a href="#start">Install</a>
+      <a href="../caracal/index.html">The node</a>
+      <a href="../index.html">All projects</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Digital signage management · self-hosted</p>
+      <h1>Every screen in the building, <em>from one tab.</em></h1>
+      <p class="lead">CARACAL Fleet runs your Raspberry Pi and PC signage screens from one place: <strong>what they show,
+        when they show it, and whether they are still alive.</strong> New screens install themselves from an SD card.
+        One <code>docker compose up</code> on your own server.</p>
+      <div class="actions">
+        <a class="btn primary" href="#start">Install in 2 minutes</a>
+        <a class="btn" href="https://github.com/Gelluithor/Caracal-Fleet"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>View on GitHub</a>
+      </div>
+      <ul class="facts">
+        <li><span>Latest</span><b>4.21.0</b></li>
+        <li><span>Server</span><b>Docker · amd64, arm64</b></li>
+        <li><span>Screens</span><b>Raspberry Pi 4/5 · PC</b></li>
+        <li><span>Interface</span><b>EN · CS · SK · DE · PL</b></li>
+        <li><span>License</span><b>GPL-3.0</b></li>
+      </ul>
+    </div>
+    <div class="wrap showcase">
+      <figure class="monitor">
+        <div class="bar">caracal-fleet · overview</div>
+        <img src="https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/docs/fleet.gif" width="960" height="600"
+             alt="CARACAL Fleet in action: sign-in, the overview, devices and a week of one screen, the screen wall, a global playlist with weather and news widgets, approvals, what plays when, proof of play, the media library and an emergency message">
+        <figcaption>Overview, the screen wall, a global playlist with weather and news widgets, approvals, what plays when, proof of play and an emergency message.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What it does</h2>
+        <p>Built for the person who looks after twenty TVs in reception, meeting rooms and the shop floor, and gets the
+          call when one of them shows a browser error.</p>
+      </div>
+      <div class="cols">
+        <div class="group">
+          <h3>Watch every screen</h3>
+          <ul class="list">
+            <li><b>Live state</b> of each screen: online, CPU, RAM, disk, temperature, and what it is playing right now.</li>
+            <li><b>Needs attention</b> list with the reason for each problem, and a timeline of outages per device.</li>
+            <li><b>Alerts</b> after a delay you choose, grouped into one message, with a "resolved" message too.</li>
+            <li><b>Screen wall</b> of what every screen shows, a <b>map</b> of locations and a <b>monthly PDF report</b>.</li>
+            <li><b>Proof of play:</b> what each screen showed and for how long, with a CSV export.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Put content on them</h3>
+          <ul class="list">
+            <li><b>Playlists</b> of web pages, Grafana dashboards, images, videos and IP cameras, up to 9 in a grid.</li>
+            <li><b>Widgets</b> drawn by the screen: clock, weather, RSS, a table from Google Sheets, a calendar, a meeting room, a QR code, a ticker.</li>
+            <li><b>PDF and PowerPoint</b> become one picture per page.</li>
+            <li><b>Screen layout</b> with a side panel and a bottom bar next to the playlist.</li>
+            <li><b>Emergency message</b> on all screens or chosen locations in one click.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Run the whole fleet</h3>
+          <ul class="list">
+            <li><b>Global playlists</b> deployed to many screens, with 50 kept versions and a preview of what changes.</li>
+            <li><b>Schedules</b> by hour and weekday, screen hours with HDMI-CEC off and on, and a day view of what plays when.</li>
+            <li><b>Approvals</b> for content before it goes on the screens.</li>
+            <li><b>Media library</b> with <i>Replace everywhere</i>.</li>
+            <li><b>Customers:</b> agencies give each client its own locations, users and content.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Install and update</h3>
+          <ul class="list">
+            <li><b>Zero-touch</b> SD cards for Raspberry Pi and USB sticks for PCs, or one command on any Debian, Ubuntu or Alpine.</li>
+            <li><b>Staged updates</b> to pilot screens first, then in batches; automatic rollback if a screen doesn't come back.</li>
+            <li><b>Offline screens:</b> Fleet can be the only download source, apt and Docker included.</li>
+            <li><b>Fleet updates itself</b> from the web interface, with rollback.</li>
+            <li><b>SSH console</b> to any screen right in the browser.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="zero-touch">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Zero-touch installation</p>
+        <h2>From a blank SD card to a playing screen</h2>
+        <p>No keyboard on the TV, no SSH. The card carries Wi-Fi or a static IP, the time zone, the download source
+          and a template with the playlist, so the screen is ready the moment it connects.</p>
+        <p>The enrollment token on the card is removed on the first boot.</p>
+      </div>
+      <ol class="steps">
+        <li><b>Add device → Prepare SD card</b><span>Pick Wi-Fi, address, location and a template in Fleet.</span></li>
+        <li><b>Write Raspberry Pi OS Lite or DietPi</b><span>With Raspberry Pi Imager, then copy the downloaded files to the boot partition.</span></li>
+        <li><b>Power the Pi on</b><span>It installs Docker, the display, CARACAL and the agent by itself.</span></li>
+        <li><b>It appears in Fleet</b><span>As <code>prefix-xxxxxx</code> after 10 to 30 minutes, already playing its playlist.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it fits together</h2>
+        <p>The agent on each screen opens every connection itself, so screens can sit behind NAT or in another network.
+          Logins of websites travel only to the screen.</p>
+      </div>
+      <div class="diagram" role="img" aria-label="The browser talks to CARACAL Fleet over HTTPS. Fleet sends alerts and backups out. The Fleet Agent on every screen connects to Fleet for commands and sends heartbeats, plays and screenshots back, and drives the CARACAL node through its local API.">
+<pre><span class="d"> browser</span> ──HTTPS──▶ <span class="o">CARACAL Fleet</span> <span class="d">(FastAPI + web UI, SQLite)</span>  ──▶ alerts: e-mail, Teams, Slack, Telegram, ntfy…
+                         ▲     │ backups ──▶ S3, WebDAV, SFTP, SMB, NFS, rclone
+                         │     │
+     heartbeats, plays,  │     │ commands (long polling), files, CARACAL images
+     screenshots         │     ▼
+                  ┌─ Fleet Agent ──local Fleet API──▶ <span class="o">CARACAL node</span>: web admin, Chromium player, overlay
+  every screen ───┤                                     <span class="d">(Raspberry Pi or PC, Docker or classic)</span>
+                  └─ <span class="d">(optional) all downloads through Fleet for nodes without internet access</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="integrations">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Works with what you have</h2>
+      </div>
+      <div class="chipgroups">
+        <div><h3>Alerts</h3><ul class="chips"><li>E-mail (SMTP)</li><li>Microsoft Teams</li><li>Slack</li><li>Discord</li><li>Telegram</li><li>ntfy</li><li>Webhook</li></ul></div>
+        <div><h3>Backups off the server</h3><ul class="chips"><li>Amazon S3</li><li>Backblaze B2</li><li>Cloudflare R2</li><li>MinIO</li><li>Nextcloud (WebDAV)</li><li>SFTP</li><li>SMB</li><li>NFS</li><li>rclone</li></ul></div>
+        <div><h3>Sign-in</h3><ul class="chips"><li>Microsoft Entra ID</li><li>Google</li><li>Keycloak</li><li>Authentik</li><li>TOTP two-factor</li></ul></div>
+        <div><h3>Content sources</h3><ul class="chips"><li>Grafana</li><li>Open-Meteo</li><li>RSS / Atom</li><li>Google Sheets / CSV</li><li>Microsoft 365 / Google calendars</li><li>RTSP / ONVIF cameras</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="api">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Notification API · REST · webhooks</p>
+        <h2>Let your other systems talk to the screens</h2>
+        <p>Grafana, Alertmanager and Uptime Kuma webhooks work as they are. A token reaches all screens or only chosen
+          groups and locations, with its own rate limit.</p>
+        <p>API tokens with a role and scope can drive the whole REST API, and signed webhooks report
+          <code>device.offline</code>, <code>takeover.started</code>, <code>content.expiring</code> and more.</p>
+      </div>
+      <div>
+        <div class="cmd">
+          <header><span>A notification on every screen</span><button type="button" data-copy="notify">Copy</button></header>
+          <pre id="notify"><span class="p">$ </span>curl -X POST https://fleet.example/api/notify \
+    -H "Authorization: Bearer cft_..." -H "Content-Type: application/json" \
+    -d '{"title":"Backup finished","message":"DB01","level":"success"}'</pre>
+        </div>
+        <div class="cmd">
+          <header><span>Emergency message for 30 minutes</span><button type="button" data-copy="takeover">Copy</button></header>
+          <pre id="takeover"><span class="p">$ </span>curl -X POST https://fleet.example/api/takeovers \
+    -H "Authorization: Bearer cfa_..." -H "Content-Type: application/json" \
+    -d '{"title":"Evacuate the building","level":"critical","minutes":30,"targets":{"all":true}}'</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="roles">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Permissions</p>
+        <h2>The reception can change its own screens</h2>
+        <p>Thirteen permissions in built-in or custom roles, each for a scope: all devices or chosen locations, groups
+          and devices. User groups give roles too, and nobody can grant more than they have.</p>
+      </div>
+      <div class="table">
+        <table>
+          <thead><tr><th>Role</th><th>Can</th></tr></thead>
+          <tbody>
+            <tr><td>viewer</td><td class="muted">see state, playlists, schedules and screens</td></tr>
+            <tr><td>operator</td><td class="muted">+ control playback and change content</td></tr>
+            <tr><td>manager</td><td class="muted">+ all device permissions, installation, notification API, audit</td></tr>
+            <tr><td>admin</td><td class="muted">everything, users and settings included</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Security</h2>
+        <p>Whoever controls the hub controls the screens, so the hub is built to be hard to take over.</p>
+      </div>
+      <div class="cols">
+        <ul class="list">
+          <li><b>Passwords</b> with PBKDF2-SHA256, HMAC-signed sessions ended by a password change.</li>
+          <li><b>Rate-limited sign-in</b> per address and per account, with failures in the audit log.</li>
+          <li><b>Strict headers:</b> CSP without inline scripts, HSTS, <code>X-Frame-Options: DENY</code>.</li>
+        </ul>
+        <ul class="list">
+          <li><b>Per-device tokens</b> for agents; the enrollment token can be rotated at any time.</li>
+          <li><b>SSH host keys pinned</b> on first use, credentials never stored, idle consoles closed.</li>
+          <li><b>Secrets travel only to the screen</b> and are removed from the command once delivered.</li>
+        </ul>
+        <ul class="list">
+          <li><b>Known limits, stated plainly:</b> the hub container runs as root, and backups kept on the hub itself are not encrypted. Copies sent off the server can be, with AES-256-GCM.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing" id="start">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <h2>Run it on any Docker host</h2>
+          <p>A Linux server, a NAS or a spare Raspberry Pi. Open <code>http://server:8090</code> and claim it with the
+            one-time setup code from the log. Add Caddy for HTTPS with one more flag.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/Gelluithor/Caracal-Fleet#quick-start">Full guide</a>
+            <a class="btn" href="https://github.com/Gelluithor/Caracal-Fleet/releases/latest">Release notes</a>
+          </div>
+        </div>
+        <div class="cmd">
+          <header><span>Quick start</span><button type="button" data-copy="start-cmd">Copy</button></header>
+          <pre id="start-cmd"><span class="p">$ </span>mkdir caracal-fleet &amp;&amp; cd caracal-fleet
+<span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/compose.yml
+<span class="p">$ </span>docker compose up -d
+<span class="p">$ </span>docker compose logs hub | grep "SETUP CODE"</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span>CARACAL Fleet is free software under GPL-3.0, by <a href="../index.html">Gelluithor</a>.</span>
+      <span>Screens run <a href="../caracal/index.html">CARACAL</a>. Issues and ideas: <a href="https://github.com/Gelluithor/Caracal-Fleet/issues">GitHub</a>.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

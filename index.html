@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gelluithor Tools</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Self-hosted, open-source tools for the screens, cameras and Linux servers you already run: CARACAL digital signage, CARACAL Fleet, Elenvar and Tirnix.">
+<meta property="og:title" content="Gelluithor Tools">
+<meta property="og:description" content="Self-hosted, open-source tools for screens, cameras and Linux servers. Digital signage for Raspberry Pi, central management for Hikvision NVRs and a diagnostic TUI for Linux.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/docs/brand/hero-dark.svg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311151c'/%3E%3Cpath d='M6 20h5l3-8 4 12 3-6h5' fill='none' stroke='%23f98a12' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: an operations board up top (one row per tool), then one section per tool with its demo in a monitor frame
+   and the install command beside it; signal colours of each tool's own brand mark its section. */
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --ink: #12161d;
+  --muted: #5a6372;
+  --line: #d5dae2;
+  --screen: #0d1118;
+  --screen-ink: #d8dee8;
+  --caracal: #d9700a;
+  --elenvar: #a8801f;
+  --tirnix: #178a4a;
+  --ok: #1f9d55;
+  --display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --wrap: 1120px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #9aa3b5; --line: #232b3a;
+    --screen: #06080c; --screen-ink: #d8dee8;
+    --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --ok: #34c759;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #9aa3b5; --line: #232b3a;
+  --screen: #06080c; --screen-ink: #d8dee8;
+  --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --ok: #34c759;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--caracal); outline-offset: 3px; border-radius: 4px; }
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* Header */
+.top { padding-block: 22px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { font: 800 22px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.top nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+.top nav a { text-decoration: none; color: var(--muted); }
+.top nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding-block: 40px 28px; }
+.hero h1 {
+  font: 800 clamp(48px, 9vw, 112px)/.9 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  margin: 0 0 24px;
+  max-width: 14ch;
+  text-wrap: balance;
+}
+.hero h1 span { color: var(--caracal); }
+.hero p.lead { font-size: clamp(18px, 2.2vw, 21px); max-width: 60ch; color: var(--muted); margin: 0; }
+.hero p.lead strong { color: var(--ink); font-weight: 600; }
+
+/* Operations board */
+.board {
+  margin-top: 40px;
+  background: var(--screen);
+  color: var(--screen-ink);
+  border-radius: 14px;
+  font: 400 14px/1.4 var(--mono);
+  overflow-x: auto;
+}
+.board table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.board th {
+  text-align: left; font-weight: 600; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: #7c879b; padding: 16px 20px 10px; border-bottom: 1px solid #1d2432;
+}
+.board td { padding: 14px 20px; border-bottom: 1px solid #161c27; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.board tr:last-child td { border-bottom: 0; }
+.board tbody tr { cursor: pointer; transition: background .15s; }
+.board tbody tr:hover { background: #111723; }
+.board a { text-decoration: none; font-weight: 600; }
+.board .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #34c759; margin-right: 10px; box-shadow: 0 0 0 3px rgba(52,199,89,.18); }
+.board .c-caracal { color: #f98a12; }
+.board .c-elenvar { color: #d9b25c; }
+.board .c-tirnix { color: #4ade80; }
+.board .dim { color: #7c879b; }
+.board-cap { font-size: 13px; color: var(--muted); margin: 10px 2px 0; }
+
+/* Shared traits */
+.traits { padding-block: 56px 8px; }
+.traits ul {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px 32px;
+}
+.traits li { border-top: 2px solid var(--ink); padding-top: 14px; }
+.traits b { display: block; font: 800 22px/1.1 var(--display); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 6px; }
+.traits span { color: var(--muted); font-size: 15px; }
+
+/* Project sections */
+.project { padding-block: 88px 24px; scroll-margin-top: 12px; }
+.project + .project { border-top: 1px solid var(--line); }
+.eyebrow {
+  font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); margin: 0 0 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+}
+.eyebrow i { font-style: normal; color: var(--muted); }
+.project h2 {
+  font: 800 clamp(44px, 7vw, 84px)/.92 var(--display);
+  text-transform: uppercase; margin: 0 0 18px; letter-spacing: .01em;
+}
+.project .pitch { font-size: clamp(18px, 2vw, 21px); max-width: 62ch; margin: 0 0 36px; text-wrap: pretty; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.grid.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.grid.flip .monitor { order: 2; }
+@media (max-width: 880px) { .grid, .grid.flip { grid-template-columns: minmax(0, 1fr); } .grid.flip .monitor { order: 0; } }
+
+.monitor { background: var(--screen); border-radius: 14px; padding: 10px; }
+.monitor .bar { display: flex; align-items: center; gap: 6px; padding: 2px 6px 10px; font: 400 12px/1 var(--mono); color: #7c879b; }
+.monitor .bar::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.monitor img { border-radius: 6px; width: 100%; height: auto; background: #0a0d13; }
+.monitor figcaption { font-size: 13px; color: #7c879b; padding: 10px 6px 2px; line-height: 1.45; }
+
+.features { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 14px; }
+.features li { padding-left: 22px; position: relative; min-width: 0; }
+.features li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--accent); }
+.features b { font-weight: 700; }
+
+.cmd { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-bottom: 20px; }
+.cmd header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; border-bottom: 1px solid var(--line); font: 600 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cmd button {
+  font: 600 12px/1 var(--body); color: var(--ink); background: transparent; border: 1px solid var(--line);
+  border-radius: 6px; padding: 7px 10px; cursor: pointer;
+}
+.cmd button:hover { border-color: var(--accent); }
+.cmd pre { margin: 0; padding: 14px; overflow-x: auto; font: 400 13px/1.65 var(--mono); }
+.cmd pre .p { color: var(--muted); user-select: none; }
+
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 15px;
+  padding: 11px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface);
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); color: #0b0e14; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 48px; }
+@media (max-width: 880px) { .duo { grid-template-columns: minmax(0, 1fr); } }
+.duo h3 { font: 800 30px/1 var(--display); text-transform: uppercase; margin: 0 0 10px; letter-spacing: .02em; }
+.duo p { margin: 0 0 18px; color: var(--muted); }
+
+#caracal { --accent: var(--caracal); }
+#elenvar { --accent: var(--elenvar); }
+#tirnix { --accent: var(--tirnix); }
+
+/* Fit-together diagram */
+.fit { padding-block: 88px 40px; border-top: 1px solid var(--line); }
+.fit h2 { font: 800 clamp(36px, 5vw, 56px)/1 var(--display); text-transform: uppercase; margin: 0 0 12px; }
+.fit > .wrap > p { color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
+.diagram { background: var(--screen); border-radius: 14px; overflow-x: auto; padding: 22px; }
+.diagram pre { margin: 0; color: var(--screen-ink); font: 400 13px/1.55 var(--mono); min-width: 740px; }
+.diagram .o { color: #f98a12; } .diagram .g { color: #d9b25c; } .diagram .t { color: #4ade80; } .diagram .d { color: #7c879b; }
+
+footer { padding-block: 56px 64px; color: var(--muted); font-size: 15px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 20px; }
+footer a { color: var(--ink); }
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Gelluithor</a>
+    <nav aria-label="Projects">
+      <a href="#caracal">CARACAL</a>
+      <a href="#elenvar">Elenvar</a>
+      <a href="#tirnix">Tirnix</a>
+      <a href="https://github.com/Gelluithor">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Tools for the screens, cameras and servers <span>you already run.</span></h1>
+      <p class="lead">Four open-source projects for people who look after real hardware: <strong>TVs in a lobby,
+        a rack of NVRs, a Linux box that is slow for no clear reason.</strong> Everything runs on your own machines,
+        installs in one command and works on a Raspberry Pi.</p>
+
+      <div class="board" role="region" aria-label="Projects at a glance" tabindex="0">
+        <table>
+          <thead>
+            <tr><th>Project</th><th>Looks after</th><th>Latest</th><th>Runs as</th><th>Platforms</th></tr>
+          </thead>
+          <tbody>
+            <tr data-href="#caracal"><td><span class="dot"></span><a class="c-caracal" href="caracal/index.html">caracal</a></td><td>one signage screen</td><td>2026.10.25</td><td>docker or native</td><td class="dim">Raspberry Pi 4/5 · PC</td></tr>
+            <tr data-href="#caracal"><td><span class="dot"></span><a class="c-caracal" href="fleet/index.html">caracal-fleet</a></td><td>every screen at once</td><td>4.21.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
+            <tr data-href="#elenvar"><td><span class="dot"></span><a class="c-elenvar" href="elenvar/index.html">elenvar</a></td><td>Hikvision NVRs and cameras</td><td>1.2.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
+            <tr data-href="#tirnix"><td><span class="dot"></span><a class="c-tirnix" href="tirnix/index.html">tirnix</a></td><td>a Linux server</td><td>0.2.0</td><td>1.5 MB static binary</td><td class="dim">x86_64 · aarch64</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="board-cap">All four are GPL-3.0 and released on GitHub.</p>
+    </div>
+  </section>
+
+  <section class="traits" aria-label="What the projects share">
+    <div class="wrap">
+      <ul>
+        <li><b>Self-hosted</b><span>No cloud account, no subscription. Your data stays on your server.</span></li>
+        <li><b>One command</b><span><code>docker compose up</code> for the web apps, a single binary for Tirnix.</span></li>
+        <li><b>Small hardware</b><span>Built for Raspberry Pi and arm64 boards as much as for x86 servers.</span></li>
+        <li><b>Czech and English</b><span>The web interfaces speak both, with light and dark themes.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CARACAL -->
+  <section class="project" id="caracal">
+    <div class="wrap">
+      <p class="eyebrow">Digital signage <i>· Raspberry Pi 4/5 and PCs</i></p>
+      <h2>CARACAL</h2>
+      <p class="pitch">Turn any TV into a managed screen. A Raspberry Pi plays web pages, Grafana dashboards, images,
+        videos and IP cameras in a fullscreen playlist. CARACAL Fleet runs dozens of those screens from one place:
+        what they show, when they show it, and whether they are still alive.</p>
+
+      <div class="grid">
+        <figure class="monitor" style="margin:0">
+          <div class="bar">caracal-fleet · overview</div>
+          <img src="https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/docs/fleet.gif" loading="lazy" width="960" height="600"
+               alt="CARACAL Fleet: the overview, devices, the screen wall, a global playlist with weather and news widgets, approvals, proof of play and an emergency message on a screen">
+          <figcaption>Fleet: overview, screen wall, a global playlist with widgets, proof of play and an emergency message.</figcaption>
+        </figure>
+        <div>
+          <ul class="features">
+            <li><b>Zero-touch install.</b> Prepare an SD card or USB stick in Fleet, plug it in, and the screen sets itself up with your playlist.</li>
+            <li><b>Content that runs itself.</b> Schedules by hour and weekday, items with a validity, widgets for weather, RSS, calendars and meeting rooms, PDFs and slides.</li>
+            <li><b>Know when a screen dies.</b> Alerts by e-mail, Teams, Slack, Telegram or ntfy, a live screen wall, a map and monthly PDF reports.</li>
+            <li><b>Screens behind NAT.</b> Each screen dials out to Fleet, so nothing on the screen network needs to be opened.</li>
+            <li><b>Ready for a team.</b> Roles with scopes, approvals, SSO through OpenID Connect, customers for agencies, backups to S3, SFTP or Nextcloud.</li>
+          </ul>
+          <div class="cmd">
+            <header><span>Start Fleet on any Docker host</span><button type="button" data-copy="fleet">Copy</button></header>
+            <pre id="fleet"><span class="p">$ </span>mkdir caracal-fleet &amp;&amp; cd caracal-fleet
+<span class="p">$ </span>curl -fsSLO https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/compose.yml
+<span class="p">$ </span>docker compose up -d</pre>
+          </div>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/Gelluithor/Caracal-Fleet"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>CARACAL Fleet</a>
+            <a class="btn" href="caracal/index.html">CARACAL page</a>
+            <a class="btn" href="fleet/index.html">Fleet page</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="duo">
+        <div>
+          <h3>The node: CARACAL</h3>
+          <p>The player on each screen. A web admin on port 8080, encrypted logins for dashboards behind a sign-in,
+            forced dark mode for bright websites, pop-up notifications from Grafana, Uptime Kuma, Jira or GitHub, and
+            a watchdog that restarts a player stuck on a black page. Works on its own, without Fleet, and runs on a
+            Raspberry Pi 4 with 1 GB.</p>
+          <div class="cmd">
+            <header><span>Install on Raspberry Pi OS</span><button type="button" data-copy="node">Copy</button></header>
+            <pre id="node"><span class="p">$ </span>git clone https://github.com/Gelluithor/Caracal.git
+<span class="p">$ </span>cd Caracal &amp;&amp; sudo bash install.sh</pre>
+          </div>
+        </div>
+        <figure class="monitor" style="margin:0">
+          <div class="bar">caracal · web admin</div>
+          <img src="https://raw.githubusercontent.com/Gelluithor/Caracal/main/docs/caracal.gif" loading="lazy" width="960" height="600"
+               alt="CARACAL web administration: the screen now, freezing an item, the playlist, the notification look and a test notification on the screen">
+          <figcaption>The node's own admin: what the TV shows now, the playlist and a test notification.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Elenvar -->
+  <section class="project" id="elenvar">
+    <div class="wrap">
+      <p class="eyebrow">Video surveillance <i>· Hikvision NVRs, DVRs, IP cameras</i></p>
+      <h2>Elenvar</h2>
+      <p class="pitch">One web page for every Hikvision recorder you look after. Live view from many NVRs in one grid,
+        a recordings timeline you can click through, and an e-mail the moment a camera that matters goes dark.
+        No vendor app, no port forwarding to each recorder.</p>
+
+      <div class="grid flip">
+        <figure class="monitor" style="margin:0">
+          <div class="bar">elenvar · live view</div>
+          <img src="https://raw.githubusercontent.com/Gelluithor/Elenvar/main/docs/demo.gif" loading="lazy" width="1120" height="700"
+               alt="Elenvar: the overview, live view from four cameras, an enlarged camera, device detail, the recordings timeline and monitoring">
+          <figcaption>Live view from four cameras, the recordings timeline and monitoring of each device.</figcaption>
+        </figure>
+        <div>
+          <ul class="features">
+            <li><b>Live view in the browser.</b> 1, 4, 9 or 16 tiles from any mix of recorders. H.265 cameras are converted to H.264 when the browser can't play them.</li>
+            <li><b>Recordings timeline.</b> A day per camera with motion and alarms marked, playback from any moment, downloads straight from the NVR.</li>
+            <li><b>Health checks every minute.</b> Cameras, disks and clock drift. Alerts by e-mail or webhook to Slack, Discord or Home Assistant, only after repeated failures.</li>
+            <li><b>Safe with old firmware and bad passwords.</b> Falls back to FFmpeg for picky RTSP, and stops retrying before Hikvision locks the account.</li>
+            <li><b>Hardened by default.</b> TOTP two-factor sign-in, roles, an audit log, encrypted NVR passwords that never reach the browser.</li>
+          </ul>
+          <div class="cmd">
+            <header><span>Start Elenvar</span><button type="button" data-copy="elen">Copy</button></header>
+            <pre id="elen"><span class="p">$ </span>git clone https://github.com/Gelluithor/Elenvar.git &amp;&amp; cd Elenvar
+<span class="p">$ </span>cp .env.example .env
+<span class="p">$ </span>docker compose pull &amp;&amp; docker compose up -d</pre>
+          </div>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/Gelluithor/Elenvar"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Elenvar on GitHub</a>
+            <a class="btn" href="elenvar/index.html">Elenvar page</a>
+            <a class="btn" href="https://github.com/Gelluithor/Elenvar/releases/latest">Release notes</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tirnix -->
+  <section class="project" id="tirnix">
+    <div class="wrap">
+      <p class="eyebrow">Linux diagnostics <i>· terminal UI</i></p>
+      <h2>Tirnix</h2>
+      <p class="pitch"><code>htop</code> tells you the CPU is at 100&nbsp;%. Tirnix tells you it stayed there for
+        30 seconds, which processes did it, what usually causes that, and which commands confirm it. Measured facts
+        and guesses are kept apart.</p>
+
+      <div class="grid">
+        <figure class="monitor" style="margin:0">
+          <div class="bar">tirnix · diagnostics</div>
+          <img src="https://raw.githubusercontent.com/Gelluithor/Tirnix/main/docs/assets/demo.gif" loading="lazy" width="1240" height="720"
+               alt="Tirnix: overview, processes, diagnostics with findings, history and settings in a terminal">
+          <figcaption>Recorded against a synthetic load: CPU burners, a 97&nbsp;% full tmpfs and 30 zombie processes.</figcaption>
+        </figure>
+        <div>
+          <ul class="features">
+            <li><b>Findings, not just numbers.</b> Each one lists what was measured, possible causes and how to verify. One spike doesn't raise an alarm.</li>
+            <li><b>Finds the source.</b> Packet drops traced to the socket, NIC ring or conntrack table; a full disk names deleted files still held open; slow leaks are flagged.</li>
+            <li><b>Honest data.</b> Everything from <code>/proc</code>, <code>/sys</code> and <code>statvfs</code>. A missing source shows as <code>n/a</code>, never an estimate.</li>
+            <li><b>Made for servers.</b> One 1.5 MB static binary, no root, no daemon, no telemetry. Fits in 80×24 over SSH.</li>
+          </ul>
+          <div class="cmd">
+            <header><span>Install into ~/.local/bin</span><button type="button" data-copy="tirn">Copy</button></header>
+            <pre id="tirn"><span class="p">$ </span>curl -fsSL https://raw.githubusercontent.com/Gelluithor/Tirnix/main/install.sh | sh</pre>
+          </div>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/Gelluithor/Tirnix"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Tirnix on GitHub</a>
+            <a class="btn" href="tirnix/index.html">Tirnix page</a>
+            <a class="btn" href="https://github.com/Gelluithor/Tirnix/releases/latest">.deb and .rpm</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fit" id="fit">
+    <div class="wrap">
+      <h2>How they fit together</h2>
+      <p>Each project stands on its own. Together they cover a typical small site: the screens in the hallway,
+        the cameras on the walls and the servers that run it all.</p>
+      <div class="diagram" role="img" aria-label="Diagram: CARACAL Fleet manages CARACAL screens, Elenvar connects to Hikvision NVRs, Tirnix runs in a terminal on any Linux server. CARACAL screens can also show camera streams.">
+<pre><span class="d">  your browser</span>
+      │
+      ├──▶ <span class="o">CARACAL Fleet</span> ◀──── agents dial out ──── <span class="o">CARACAL</span> screens   <span class="d">(Raspberry Pi, PC)</span>
+      │      <span class="d">playlists, schedules, alerts</span>                    │
+      │                                                       └── can show RTSP camera streams
+      │                                                                 │
+      ├──▶ <span class="g">Elenvar</span> ──── ISAPI + RTSP ────▶ Hikvision NVRs ──▶ cameras ◀──┘
+      │      <span class="d">live view, recordings, health</span>
+      │
+  ssh ──▶ <span class="t">tirnix</span>   <span class="d">on any of those Linux hosts, when something feels slow</span></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built and maintained by <a href="https://github.com/Gelluithor">Gelluithor</a> in the Czech Republic.</span>
+    <span>Issues and ideas are welcome on each project's GitHub.</span>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var pre = document.getElementById(btn.dataset.copy);
+    var text = Array.from(pre.childNodes).filter(function (n) {
+      return !(n.nodeType === 1 && n.classList.contains('p'));
+    }).map(function (n) { return n.textContent; }).join('');
+    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+    var select = function () {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected, press Ctrl+C';
+    };
+    try {
+      navigator.clipboard.writeText(text).then(done, select);
+    } catch (e) { select(); }
+  });
+});
+document.querySelectorAll('.board tbody tr').forEach(function (tr) {
+  tr.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    document.querySelector(tr.dataset.href).scrollIntoView();
+  });
+});
+</script>
+</body>
+</html>
