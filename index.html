@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gelluithor Tools</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Self-hosted, open-source tools for the screens, cameras and Linux servers you already run: CARACAL digital signage, CARACAL Fleet, Elenvar and Tirnix.">
+<meta name="description" content="Self-hosted, open-source tools for the screens, cameras, Linux servers and Bitcoin nodes you already run: CARACAL digital signage, CARACAL Fleet, Elenvar, Tirnix and Mirian.">
 <meta property="og:title" content="Gelluithor Tools">
-<meta property="og:description" content="Self-hosted, open-source tools for screens, cameras and Linux servers. Digital signage for Raspberry Pi, central management for Hikvision NVRs and a diagnostic TUI for Linux.">
+<meta property="og:description" content="Self-hosted, open-source tools for screens, cameras, Linux servers and Bitcoin nodes. Digital signage for Raspberry Pi, central management for Hikvision NVRs, a diagnostic TUI for Linux and a calm panel for your own Bitcoin node.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gelluithor.github.io/">
 <meta property="og:image" content="https://gelluithor.github.io/og/hub.png">
@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Gelluithor Tools">
-<meta name="twitter:description" content="Self-hosted, open-source tools for screens, cameras and Linux servers. Digital signage for Raspberry Pi, central management for Hikvision NVRs and a diagnostic TUI for Linux.">
+<meta name="twitter:description" content="Self-hosted, open-source tools for screens, cameras, Linux servers and Bitcoin nodes. Digital signage for Raspberry Pi, central management for Hikvision NVRs, a diagnostic TUI for Linux and a calm panel for your own Bitcoin node.">
 <meta name="twitter:image" content="https://gelluithor.github.io/og/hub.png">
 <link rel="canonical" href="https://gelluithor.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311151c'/%3E%3Cpath d='M6 20h5l3-8 4 12 3-6h5' fill='none' stroke='%23f98a12' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -36,6 +36,7 @@
   --caracal: #d9700a;
   --elenvar: #a8801f;
   --tirnix: #178a4a;
+  --mirian: #9a6400;
   --ok: #1f9d55;
   --display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
   --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
@@ -47,14 +48,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #9aa3b5; --line: #232b3a;
     --screen: #06080c; --screen-ink: #d8dee8;
-    --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --ok: #34c759;
+    --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --mirian: #ffc93c; --ok: #34c759;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #9aa3b5; --line: #232b3a;
   --screen: #06080c; --screen-ink: #d8dee8;
-  --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --ok: #34c759;
+  --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --mirian: #ffc93c; --ok: #34c759;
   color-scheme: dark;
 }
 
@@ -124,6 +125,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--caracal); outli
 .board .c-caracal { color: #f98a12; }
 .board .c-elenvar { color: #d9b25c; }
 .board .c-tirnix { color: #4ade80; }
+.board .c-mirian { color: #ffc93c; }
 .board .dim { color: #7c879b; }
 .board-cap { font-size: 13px; color: var(--muted); margin: 10px 2px 0; }
 
@@ -194,6 +196,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--caracal); outli
 #caracal { --accent: var(--caracal); }
 #elenvar { --accent: var(--elenvar); }
 #tirnix { --accent: var(--tirnix); }
+#mirian { --accent: var(--mirian); }
 
 /* Fit-together diagram */
 .fit { padding-block: 88px 40px; border-top: 1px solid var(--line); }
@@ -201,7 +204,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--caracal); outli
 .fit > .wrap > p { color: var(--muted); max-width: 62ch; margin: 0 0 28px; }
 .diagram { background: var(--screen); border-radius: 14px; overflow-x: auto; padding: 22px; }
 .diagram pre { margin: 0; color: var(--screen-ink); font: 400 13px/1.55 var(--mono); min-width: 740px; }
-.diagram .o { color: #f98a12; } .diagram .g { color: #d9b25c; } .diagram .t { color: #4ade80; } .diagram .d { color: #7c879b; }
+.diagram .o { color: #f98a12; } .diagram .g { color: #d9b25c; } .diagram .t { color: #4ade80; } .diagram .m { color: #ffc93c; } .diagram .d { color: #7c879b; }
 
 footer { padding-block: 56px 64px; color: var(--muted); font-size: 15px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 20px; }
@@ -218,6 +221,7 @@ footer a { color: var(--ink); }
       <a href="#caracal">CARACAL</a>
       <a href="#elenvar">Elenvar</a>
       <a href="#tirnix">Tirnix</a>
+      <a href="#mirian">Mirian</a>
       <a href="https://github.com/Gelluithor">GitHub</a>
     </nav>
   </div>
@@ -227,8 +231,8 @@ footer a { color: var(--ink); }
   <section class="hero">
     <div class="wrap">
       <h1>Tools for the screens, cameras and servers <span>you already run.</span></h1>
-      <p class="lead">Four open-source projects for people who look after real hardware: <strong>TVs in a lobby,
-        a rack of NVRs, a Linux box that is slow for no clear reason.</strong> Everything runs on your own machines,
+      <p class="lead">Five open-source projects for people who look after real hardware: <strong>TVs in a lobby,
+        a rack of NVRs, a Linux box that is slow for no clear reason, a Bitcoin node at home.</strong> Everything runs on your own machines,
         installs in one command and works on a Raspberry Pi.</p>
 
       <div class="board" role="region" aria-label="Projects at a glance" tabindex="0">
@@ -241,10 +245,11 @@ footer a { color: var(--ink); }
             <tr data-href="#caracal"><td><span class="dot"></span><a class="c-caracal" href="fleet/index.html">caracal-fleet</a></td><td>every screen at once</td><td>4.21.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
             <tr data-href="#elenvar"><td><span class="dot"></span><a class="c-elenvar" href="elenvar/index.html">elenvar</a></td><td>Hikvision NVRs and cameras</td><td>1.2.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
             <tr data-href="#tirnix"><td><span class="dot"></span><a class="c-tirnix" href="tirnix/index.html">tirnix</a></td><td>a Linux server</td><td>0.2.0</td><td>1.5 MB static binary</td><td class="dim">x86_64 · aarch64</td></tr>
+            <tr data-href="#mirian"><td><span class="dot"></span><a class="c-mirian" href="mirian/index.html">mirian</a></td><td>your Bitcoin node</td><td>0.3.0</td><td>binary or Mirian OS</td><td class="dim">x86_64 · aarch64</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="board-cap">All four are GPL-3.0 and released on GitHub.</p>
+      <p class="board-cap">All five are free software released on GitHub: GPL-3.0, Mirian AGPL-3.0.</p>
     </div>
   </section>
 
@@ -252,7 +257,7 @@ footer a { color: var(--ink); }
     <div class="wrap">
       <ul>
         <li><b>Self-hosted</b><span>No cloud account, no subscription. Your data stays on your server.</span></li>
-        <li><b>One command</b><span><code>docker compose up</code> for the web apps, a single binary for Tirnix.</span></li>
+        <li><b>One command</b><span><code>docker compose up</code> for the web apps, a single binary for Tirnix and Mirian.</span></li>
         <li><b>Small hardware</b><span>Built for Raspberry Pi and arm64 boards as much as for x86 servers.</span></li>
         <li><b>Czech and English</b><span>The web interfaces speak both, with light and dark themes.</span></li>
       </ul>
@@ -394,12 +399,49 @@ footer a { color: var(--ink); }
     </div>
   </section>
 
+  <!-- Mirian -->
+  <section class="project" id="mirian">
+    <div class="wrap">
+      <p class="eyebrow">Bitcoin node <i>· self-hosted panel</i></p>
+      <h2>Mirian</h2>
+      <p class="pitch">A calm panel for your own Bitcoin node. Install, watch, update and run Bitcoin Core and electrs
+        from the browser, on the Linux server you already have, or write Mirian OS to a PC or a Raspberry Pi and open
+        <code>mirian.local</code>.</p>
+
+      <div class="grid">
+        <figure class="monitor" style="margin:0">
+          <div class="bar">mirian · overview</div>
+          <img src="https://raw.githubusercontent.com/Gelluithor/Mirian/main/docs/assets/hero-dark.png" loading="lazy" width="2100" height="1230"
+               alt="Mirian's overview on a laptop and a phone: the node is in sync, with block height, peers, mempool, fees, electrs index and disk space">
+          <figcaption>Sync, peers, mempool and fees, the electrs index and the disk, on a laptop and a phone.</figcaption>
+        </figure>
+        <div>
+          <ul class="features">
+            <li><b>Verified, not trusted.</b> Bitcoin Core is checked against signatures of its builders with pinned keys; electrs is built from source with a verified Rust toolchain.</li>
+            <li><b>Runs the node for you.</b> Install wizard, services, live logs, a configuration editor with a diff, and updates with a way back, even for a node you set up yourself.</li>
+            <li><b>Tells you when something is wrong.</b> Service down, node behind, low disk space or a new release, by ntfy, e-mail or webhook.</li>
+            <li><b>Never holds your keys.</b> No wallet, RPC only on <code>127.0.0.1</code>, no ports opened on your router, no Docker stack.</li>
+          </ul>
+          <div class="cmd">
+            <header><span>On Debian, Ubuntu or RHEL</span><button type="button" data-copy="miri">Copy</button></header>
+            <pre id="miri"><span class="p">$ </span>curl -fsSL https://github.com/Gelluithor/Mirian/releases/latest/download/install.sh | sudo sh</pre>
+          </div>
+          <div class="links">
+            <a class="btn primary" href="https://github.com/Gelluithor/Mirian"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Mirian on GitHub</a>
+            <a class="btn" href="mirian/index.html">Mirian page</a>
+            <a class="btn" href="https://github.com/Gelluithor/Mirian/releases/latest">Mirian OS images</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="fit" id="fit">
     <div class="wrap">
       <h2>How they fit together</h2>
       <p>Each project stands on its own. Together they cover a typical small site: the screens in the hallway,
-        the cameras on the walls and the servers that run it all.</p>
-      <div class="diagram" role="img" aria-label="Diagram: CARACAL Fleet manages CARACAL screens, Elenvar connects to Hikvision NVRs, Tirnix runs in a terminal on any Linux server. CARACAL screens can also show camera streams.">
+        the cameras on the walls, the servers that run it all and the Bitcoin node in the corner.</p>
+      <div class="diagram" role="img" aria-label="Diagram: CARACAL Fleet manages CARACAL screens, Elenvar connects to Hikvision NVRs, Tirnix runs in a terminal on any Linux server, Mirian looks after a Bitcoin node. CARACAL screens can also show camera streams.">
 <pre><span class="d">  your browser</span>
       │
       ├──▶ <span class="o">CARACAL Fleet</span> ◀──── agents dial out ──── <span class="o">CARACAL</span> screens   <span class="d">(Raspberry Pi, PC)</span>
@@ -408,6 +450,9 @@ footer a { color: var(--ink); }
       │                                                                 │
       ├──▶ <span class="g">Elenvar</span> ──── ISAPI + RTSP ────▶ Hikvision NVRs ──▶ cameras ◀──┘
       │      <span class="d">live view, recordings, health</span>
+      │
+      ├──▶ <span class="m">Mirian</span> ──── verified installs and updates ────▶ Bitcoin Core + electrs
+      │      <span class="d">a node on your own server, or Mirian OS on a PC or Raspberry Pi</span>
       │
   ssh ──▶ <span class="t">tirnix</span>   <span class="d">on any of those Linux hosts, when something feels slow</span></pre>
       </div>

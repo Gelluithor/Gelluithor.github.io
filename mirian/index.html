@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mirian</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="A calm, self-hosted panel for your own Bitcoin node. Install, watch, update and run Bitcoin Core and electrs on any Linux server from one small binary, or write Mirian OS to a PC or a Raspberry Pi.">
+<meta property="og:title" content="Mirian: a calm panel for your own Bitcoin node">
+<meta property="og:description" content="Install, watch and update Bitcoin Core and electrs from the browser. Every download verified against pinned signatures, no wallet, no keys, no Docker stack. Or start from Mirian OS on a PC or a Raspberry Pi.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gelluithor.github.io/mirian/">
+<meta property="og:image" content="https://gelluithor.github.io/og/mirian.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mirian: a calm panel for your own Bitcoin node">
+<meta name="twitter:description" content="Install, watch and update Bitcoin Core and electrs from the browser. Every download verified against pinned signatures, no wallet, no keys, no Docker stack. Or start from Mirian OS on a PC or a Raspberry Pi.">
+<meta name="twitter:image" content="https://gelluithor.github.io/og/mirian.png">
+<link rel="canonical" href="https://gelluithor.github.io/mirian/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fbcf5a'/%3E%3Cstop offset='.55' stop-color='%23f2a93b'/%3E%3Cstop offset='1' stop-color='%23e5861a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3Cpolygon points='16,8 22.9,12 22.9,20 16,24 9.1,20 9.1,12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Layout: a quiet, warm page for a quiet tool. Serif display type, generous space, the gold of the coin logo
+   as the only accent. Light by default, dark when the system asks for it, like the panel itself.
+   The hero shows the real panel; then the trust story (verification), what it does, how it is built,
+   and the ways to install, Mirian OS last. */
+:root {
+  --bg: #faf7f1; --surface: #ffffff; --ink: #221c14; --muted: #6b5f50; --line: #e7dfd2;
+  --accent: #b85000; --on-accent: #ffffff; --gold: #f2a93b;
+  --screen: #1a1612; --screen-ink: #f4ede2; --screen-muted: #a89a86;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display-case: none; --display-track: -.015em; --display-weight: 600;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12100d; --surface: #1b1814; --ink: #f2ebe0; --muted: #a3967f; --line: #2e2922;
+    --accent: #ff9f0a; --on-accent: #1d1200;
+    --screen: #0b0a08; --screen-ink: #f2ebe0; --screen-muted: #9a8d78;
+    color-scheme: dark;
+  }
+}
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; top: -220px; right: -160px; width: 640px; height: 640px; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--gold) 24%, transparent), transparent);
+  pointer-events: none; z-index: -1;
+}
+.hero h1 { font-size: clamp(40px, 6.6vw, 84px); line-height: 1.02; max-width: 15ch; }
+.hero h1 em { font-style: italic; color: var(--accent); }
+.shot { margin: 0; }
+.shot img { width: 100%; height: auto; border-radius: 16px; }
+.shot figcaption { font-size: 14px; color: var(--muted); margin-top: 12px; text-align: center; }
+
+.trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+@media (max-width: 820px) { .trust { grid-template-columns: minmax(0, 1fr); } }
+.trust > div { padding: 28px; border-right: 1px solid var(--line); }
+.trust > div:last-child { border-right: 0; }
+@media (max-width: 820px) { .trust > div { border-right: 0; border-bottom: 1px solid var(--line); } .trust > div:last-child { border-bottom: 0; } }
+.trust b { display: block; font: 600 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.trust h3 { font-size: 24px; line-height: 1.15; margin: 0 0 10px; }
+.trust p { margin: 0; color: var(--muted); }
+
+.arch { background: var(--screen); color: var(--screen-ink); border-radius: 14px; padding: 22px; margin: 0; overflow-x: auto; font: 400 13.5px/1.7 var(--mono); }
+.arch .k { color: var(--screen-muted); }
+.arch .g { color: #f2a93b; }
+
+.images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+@media (max-width: 520px) { .images { grid-template-columns: minmax(0, 1fr); } }
+.images div { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; background: var(--surface); }
+.images b { display: block; font-family: var(--display); font-weight: 600; font-size: 21px; margin-bottom: 4px; }
+.images span { color: var(--muted); font-size: 15px; }
+.never { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.never li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; background: var(--surface); color: var(--muted); }
+.never li::before { content: "no "; color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="coin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbcf5a"/><stop offset=".55" stop-color="#f2a93b"/><stop offset="1" stop-color="#e5861a"/></linearGradient></defs><circle cx="16" cy="16" r="15" fill="url(#coin)"/><polygon points="16,8 22.9,12 22.9,20 16,24 9.1,20 9.1,12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>Mirian</a>
+    <nav aria-label="Page">
+      <a href="#verified">Verified</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="../index.html">All projects</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Self-hosted panel · Bitcoin Core + electrs</p>
+      <h1>Your own Bitcoin node, <em>calmly</em> looked after.</h1>
+      <p class="lead">Install, watch, update and run Bitcoin Core and electrs from the browser, on the Linux server you
+        already have. <strong>One small binary, no Docker stack.</strong> Starting from an empty machine? Write
+        <strong>Mirian OS</strong> to a PC or a Raspberry Pi and open <code>mirian.local</code>.</p>
+      <div class="actions">
+        <a class="btn primary" href="#install">Install</a>
+        <a class="btn" href="https://github.com/Gelluithor/Mirian"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+      </div>
+      <ul class="facts">
+        <li><span>Latest</span><b>0.3.0</b></li>
+        <li><span>Runs as</span><b>two small services</b></li>
+        <li><span>Arch</span><b>x86_64 · aarch64</b></li>
+        <li><span>Get it as</span><b>install.sh · .deb · .rpm · Mirian OS</b></li>
+        <li><span>License</span><b>AGPL-3.0-or-later</b></li>
+      </ul>
+    </div>
+    <div class="wrap showcase">
+      <figure class="shot">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Gelluithor/Mirian/main/docs/assets/hero-dark.png">
+          <img src="https://raw.githubusercontent.com/Gelluithor/Mirian/main/docs/assets/hero-light.png" width="2100" height="1230"
+               alt="Mirian's overview on a laptop and a phone: the node is in sync, with block height, peers, mempool, fees, electrs index and disk space">
+        </picture>
+        <figcaption>The overview: sync, peers, mempool and fees, the electrs index and the disk, on a laptop and a phone.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="verified">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Verified, not trusted</h2>
+        <p>Nothing Mirian downloads runs before it has been checked. A failed check stops the installation or the update
+          and says why, in plain words.</p>
+      </div>
+      <div class="trust">
+        <div>
+          <b>Bitcoin Core</b>
+          <h3>Signed by its builders</h3>
+          <p>Every release is checked against <code>SHA256SUMS</code> signed by the project's builders, with their keys
+            pinned in the binary.</p>
+        </div>
+        <div>
+          <b>electrs</b>
+          <h3>Built from source</h3>
+          <p>Compiled on your machine from the tagged release, with a Rust toolchain whose download is verified
+            first.</p>
+        </div>
+        <div>
+          <b>Mirian</b>
+          <h3>Updates with a signature</h3>
+          <p>The panel updates itself only with a release signed by its own release key. Archives also carry a GitHub
+            build attestation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Everything a node needs, nothing it doesn't</h2>
+        <p>Light and dark mode, increased contrast, a desktop sidebar and a mobile tab bar, English and Czech. No external
+          CDNs or fonts in the panel.</p>
+      </div>
+      <div class="cols">
+        <div class="group">
+          <h3>Watch</h3>
+          <ul class="list">
+            <li><b>Sync</b> progress with time left, peers, mempool and fee estimates.</li>
+            <li><b>electrs</b> index, CPU, RAM, temperature, and the disk with a “full in” estimate.</li>
+            <li><b>History</b> for 24 hours, 7 days and 30 days.</li>
+            <li><b>Wallet connection</b>: address and QR code for Sparrow or Electrum, at home or over Tor.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Run</h3>
+          <ul class="list">
+            <li><b>Services</b>: start, stop and restart, with what it means for your wallets first.</li>
+            <li><b>Live logs</b> with filters.</li>
+            <li><b>Configuration editor</b> for the files the node really uses, with checks, a diff before saving and
+              earlier versions.</li>
+            <li><b>Peers</b>: disconnect and ban.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Install and update</h3>
+          <ul class="list">
+            <li><b>Wizard</b> that checks the hardware and free space against the current chain size.</li>
+            <li><b>Hardened systemd units</b> with separate accounts, then it follows the first sync.</li>
+            <li><b>Updates</b> for Bitcoin Core and electrs, even a node you set up yourself, with a way back.</li>
+            <li><b>Finds</b> a node that is already running instead of installing a second one.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Alerts</h3>
+          <ul class="list">
+            <li>Service down, node behind, no new block, low disk space, few peers.</li>
+            <li>A new release, a sign-in from a new device.</li>
+            <li>By <b>ntfy</b>, <b>SMTP</b> e-mail or a <b>signed webhook</b>.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Remote access</h3>
+          <ul class="list">
+            <li>Off by default, and never a port opened on your router.</li>
+            <li><b>Tailscale</b> (recommended), <b>Tor</b> for the panel and electrs, or a public domain behind
+              <b>Caddy</b>.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3>Security</h3>
+          <ul class="list">
+            <li>Setup code on first start, <b>Argon2id</b> passwords, optional two-factor with backup codes.</li>
+            <li>Login throttling, CSRF protection, strict Content-Security-Policy, HTTPS.</li>
+            <li>Your password again before anything that changes the node, and an audit log.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap split">
+      <div>
+        <h2>Two services, one narrow door</h2>
+        <p>The panel runs under its own unprivileged account and never becomes root. Anything that needs root goes to
+          <code>mirian-helper</code>, which accepts a closed list of operations over a local socket and checks every
+          argument itself.</p>
+        <p>Bitcoin Core RPC stays on <code>127.0.0.1</code> with cookie authentication. Mirian has no wallet, takes no
+          payments and never sees a private key.</p>
+        <ul class="never">
+          <li>Docker</li><li>UPnP</li><li>wallet</li><li>telemetry</li><li>external CDNs</li>
+        </ul>
+      </div>
+<pre class="arch"><span class="k">browser ── https :8443 ──▶</span> <span class="g">mirian</span>          <span class="k"># no root</span>
+                              │
+                              │ local socket,
+                              │ closed list of operations
+                              ▼
+                         <span class="g">mirian-helper</span>   <span class="k"># root, sandboxed</span>
+                              │
+              ┌───────────────┴───────────────┐
+              ▼                               ▼
+          <span class="g">bitcoind</span>                         <span class="g">electrs</span>
+   <span class="k">RPC 127.0.0.1, cookie</span>             <span class="k">own account</span></pre>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Install</h2>
+        <p>Debian 12+, Ubuntu 24.04+ or Rocky / RHEL 9+ with systemd, on x86_64 or arm64. Then open
+          <code>https://&lt;server&gt;:8443</code> and enter the setup code from
+          <code>sudo cat /var/lib/mirian/setup-code</code>.</p>
+      </div>
+      <div class="cols">
+        <div class="group">
+          <h3>Install script</h3>
+          <p style="color:var(--muted)">Checks the archive against the release's <code>SHA256SUMS</code> before
+            unpacking anything, installs both services and starts them. Running it again upgrades.</p>
+          <div class="cmd">
+            <header><span>On the server</span><button type="button" data-copy="script">Copy</button></header>
+            <pre id="script"><span class="p">$ </span>curl -fsSL https://github.com/Gelluithor/Mirian/releases/latest/download/install.sh | sudo sh</pre>
+          </div>
+        </div>
+        <div class="group">
+          <h3>Packages</h3>
+          <p style="color:var(--muted)">From the releases page, listed in the same signed <code>SHA256SUMS</code>.
+            Your configuration stays across upgrades.</p>
+          <div class="cmd">
+            <header><span>Debian, Ubuntu · Rocky, RHEL</span><button type="button" data-copy="pkg">Copy</button></header>
+            <pre id="pkg"><span class="p">$ </span>sudo apt install ./mirian_0.3.0_amd64.deb
+<span class="p">$ </span>sudo dnf install ./mirian-0.3.0-1.x86_64.rpm</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="split" style="margin-top:88px">
+        <div>
+          <h2>Mirian OS</h2>
+          <p>A ready system for an empty machine: the official base image with Mirian and <code>mirian.local</code>, and
+            nothing else. Write it with Raspberry Pi Imager or balenaEtcher. For a node, use an SSD of at least 1 TB.</p>
+          <div class="images">
+            <div><b>PC</b><span>64-bit PCs and mini PCs, BIOS or UEFI · Debian 13</span></div>
+            <div><b>Raspberry Pi</b><span>Raspberry Pi 4 and 5 · Raspberry Pi OS Lite</span></div>
+          </div>
+        </div>
+        <ol class="steps">
+          <li><b>Write the image</b><span>to the disk or SD card. On a Raspberry Pi, let Imager set a user, Wi-Fi and SSH.</span></li>
+          <li><b>Start the machine</b><span>on your network. The first start takes a minute or two.</span></li>
+          <li><b>Open https://mirian.local:8443</b><span>or the address shown on the machine's screen.</span></li>
+          <li><b>Enter the setup code</b><span>from the screen, or from <code>mirian-setup-code.txt</code> on the SD card's boot partition.</span></li>
+          <li><b>Install the node</b><span>with the wizard, and let it sync.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <h2>Run your own node without babysitting it</h2>
+          <p>Mirian tells you when something needs you, and stays quiet when nothing does.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/Gelluithor/Mirian/releases/latest">Download 0.3.0</a>
+            <a class="btn" href="https://github.com/Gelluithor/Mirian/blob/main/docs/GUIDE.md">User guide</a>
+          </div>
+        </div>
+        <div class="cmd">
+          <header><span>Check a release yourself</span><button type="button" data-copy="verify">Copy</button></header>
+          <pre id="verify"><span class="p">$ </span>gpg --import mirian-release.asc
+<span class="p">$ </span>gpg --verify SHA256SUMS.asc SHA256SUMS
+<span class="p">$ </span>sha256sum --ignore-missing -c SHA256SUMS
+<span class="c"># key 94B9 7B3B ADF1 1332 7339  DC80 CB3C C9EE E352 FB7C</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span>Mirian is free software under AGPL-3.0-or-later, by <a href="../index.html">Gelluithor</a>.</span>
+      <span>Something missing for your node? <a href="https://github.com/Gelluithor/Mirian/issues">Open an issue</a>.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
