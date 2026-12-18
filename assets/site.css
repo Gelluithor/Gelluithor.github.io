@@ -133,3 +133,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: var(--display-weight); te
 footer { padding-block: 72px 56px; color: var(--muted); font-size: 15px; }
 footer .wrap > div { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 20px; }
 footer a { color: var(--ink); }
+.tip { flex-basis: 100%; font-size: 14px; }
+.tip summary { width: fit-content; cursor: pointer; }
+.tip summary:hover { color: var(--ink); }
+.tip summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+.tip p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; }
+.tip a { font: 400 13px/1.5 var(--mono); overflow-wrap: anywhere; min-width: 0; text-decoration: none; }
+.tip a:hover { text-decoration: underline; }
+.tip button { font: 600 12px/1 var(--body); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; cursor: pointer; }
