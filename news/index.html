@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>News: releases of CARACAL, Elenvar, Tirnix and Mirian</title>
+<meta name="description" content="New versions of CARACAL, CARACAL Fleet, Elenvar, Tirnix and Mirian in one list, newest first, with links to the release notes. Also as an RSS feed.">
+<meta property="og:title" content="News: releases of CARACAL, Elenvar, Tirnix and Mirian">
+<meta property="og:description" content="New versions of CARACAL, CARACAL Fleet, Elenvar, Tirnix and Mirian in one list, newest first, with links to the release notes. Also as an RSS feed.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gelluithor.dev/news/">
+<meta property="og:image" content="https://gelluithor.dev/og/hub.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gelluithor.dev/news/">
+<link rel="icon" href="../icons/hub.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/hub-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../icons/hub-180.png">
+<link rel="alternate" type="application/rss+xml" title="Gelluithor Tools: releases" href="feed.xml">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/public-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/jetbrains-mono-latin.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+@font-face { font-family: "Big Shoulders Display"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("../fonts/big-shoulders-display-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Public Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/public-sans-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/public-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Display Fallback"; font-weight: 500 800; src: local("Arial Bold"), local("Arial"); size-adjust: 64.50%; ascent-override: 151.92%; descent-override: 32.55%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 400; src: local("Arial"), local("Arial"); size-adjust: 103.24%; ascent-override: 92.02%; descent-override: 22.28%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial"); size-adjust: 97.50%; ascent-override: 97.43%; descent-override: 23.59%; line-gap-override: 0%; }
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --ink: #12161d;
+  --muted: #5a6372;
+  --line: #d5dae2;
+  --screen: #0d1118;
+  --screen-ink: #d8dee8;
+  --caracal: #d9700a;
+  --elenvar: #a8801f;
+  --tirnix: #178a4a;
+  --mirian: #9a6400;
+  /* the same colours, dark enough for small text */
+  --caracal-text: #a55508; --elenvar-text: #856518; --tirnix-text: #147a41; --mirian-text: #925f00;
+  --ok: #1f9d55;
+  --display: "Big Shoulders Display", "Display Fallback", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Public Sans", "Body Fallback", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --wrap: 1120px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #9aa3b5; --line: #232b3a;
+    --screen: #06080c; --screen-ink: #d8dee8;
+    --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --mirian: #ffc93c; --caracal-text: var(--caracal); --elenvar-text: var(--elenvar); --tirnix-text: var(--tirnix); --mirian-text: var(--mirian); --ok: #34c759;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #9aa3b5; --line: #232b3a;
+  --screen: #06080c; --screen-ink: #d8dee8;
+  --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --mirian: #ffc93c; --caracal-text: var(--caracal); --elenvar-text: var(--elenvar); --tirnix-text: var(--tirnix); --mirian-text: var(--mirian); --ok: #34c759;
+  color-scheme: dark;
+}
+:root { --accent: #d9700a; --accent-text: #a55508; --on-accent: #1a0d00; --screen-muted: #98a2b5; --display-case: uppercase; --display-track: .01em; --display-weight: 800; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #f98a12; --accent-text: var(--accent); } }
+:root[data-theme="dark"] { --accent: #f98a12; --accent-text: var(--accent); }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Gelluithor Tools",
+     "item": "https://gelluithor.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "News",
+     "item": "https://gelluithor.dev/news/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../"><img src="../icons/hub.svg" alt="" width="28" height="28">Gelluithor</a>
+    <nav aria-label="Page">
+      <a href="../guides/">Guides</a>
+      <a href="./">News</a>
+      <a href="../">All projects</a>
+      <a class="btc" href="#support"><img src="../assets/bitcoin.svg" alt="">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Gelluithor Tools</a></p>
+  <div class="prose news">
+    <h1>News</h1>
+    <p class="lead">New versions of all five projects, newest first. Follow them in your reader through the <a href="feed.xml">RSS feed</a>.</p>
+<!-- releases -->
+      <h2>December 2026</h2>
+      <ol class="releases">
+        <li>
+          <h3><a class="c-mirian" href="../mirian/">Mirian</a> 0.3.1</h3>
+          <time datetime="2026-12-17">17 December 2026</time>
+          <p>After updating itself from the panel, an installation from install.sh restarted only mirian-helper, and the panel kept running the old version: the page stayed on &quot;The panel is restarting&quot; for good.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Mirian/releases/tag/v0.3.1" aria-label="Release notes of Mirian 0.3.1">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-mirian" href="../mirian/">Mirian</a> 0.3.0</h3>
+          <time datetime="2026-12-16">16 December 2026</time>
+          <p>Mirian OS: ready disk images for 64-bit PCs (Debian 13) and the Raspberry Pi 4 and 5 (Raspberry Pi OS Lite) with Mirian installed.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Mirian/releases/tag/v0.3.0" aria-label="Release notes of Mirian 0.3.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-mirian" href="../mirian/">Mirian</a> 0.2.1</h3>
+          <time datetime="2026-12-15">15 December 2026</time>
+          <p>Confirm in the password sheet did nothing on pages with more than one card that asks for it (Bitcoin Core, electrs, settings): the button submitted the form of another, closed sheet.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Mirian/releases/tag/v0.2.1" aria-label="Release notes of Mirian 0.2.1">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-mirian" href="../mirian/">Mirian</a> 0.2.0</h3>
+          <time datetime="2026-12-15">15 December 2026</time>
+          <p>Mirian updates itself from the panel (Settings → Mirian): it finds the newest release, downloads it and mirian-helper installs it only if SHA256SUMS.asc is signed by Mirian&#x27;s release key and the file matches; then both services restart and the page reloads in…</p>
+          <a class="notes" href="https://github.com/Gelluithor/Mirian/releases/tag/v0.2.0" aria-label="Release notes of Mirian 0.2.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-mirian" href="../mirian/">Mirian</a> 0.1.1</h3>
+          <time datetime="2026-12-15">15 December 2026</time>
+          <p>Signing in and every other form failed over HTTPS with &quot;The request was blocked for security reasons&quot;. Browsers use HTTP/2 there and send no Host header, so the same-origin check now reads the requested authority instead.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Mirian/releases/tag/v0.1.1" aria-label="Release notes of Mirian 0.1.1">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-mirian" href="../mirian/">Mirian</a> 0.1.0</h3>
+          <time datetime="2026-12-15">15 December 2026</time>
+          <p>The first public release of Mirian.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Mirian/releases/tag/v0.1.0" aria-label="Release notes of Mirian 0.1.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.26.0</h3>
+          <time datetime="2026-12-14">14 December 2026</time>
+          <p>CARACAL 2026.12.14 lets you choose which notifications come on the screen while someone casts their own screen to the TV (contributed by @michalsiman in Gelluithor/Caracal#2).</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.26.0" aria-label="Release notes of CARACAL Fleet 4.26.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.12.14</h3>
+          <time datetime="2026-12-14">14 December 2026</time>
+          <p>During a cast only critical notifications came on the screen. That is too much when an integration sends every new ticket as critical: a new-ticket notification popped up over someone&#x27;s presentation. Contributed by @michalsiman in #2.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.12.14" aria-label="Release notes of CARACAL 2026.12.14">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.12.10</h3>
+          <time datetime="2026-12-10">10 December 2026</time>
+          <p>Someone in the room can show their own computer on the TV for a while, through a casting service on the device (Moonlight, an AirPlay receiver such as UxPlay). CARACAL does not stream anything itself: it gives the screen away and takes it back.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.12.10" aria-label="Release notes of CARACAL 2026.12.10">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.25.0</h3>
+          <time datetime="2026-12-10">10 December 2026</time>
+          <p>CARACAL 2026.12.10 lets someone in the room show their own computer on the TV (casting, contributed by @michalsiman in Gelluithor/Caracal#1).</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.25.0" aria-label="Release notes of CARACAL Fleet 4.25.0">Release notes</a>
+        </li>
+      </ol>
+      <h2>November 2026</h2>
+      <ol class="releases">
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.11.29</h3>
+          <time datetime="2026-11-29">29 November 2026</time>
+          <p><b>Switch the screen off and on</b> Overview → Switch the screen off (or CARACAL Fleet, also from a schedule). The TV goes to standby over HDMI-CEC, then the HDMI signal goes off; switching on brings the signal back, wakes the TV and switches it to the CARACAL input.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.11.29" aria-label="Release notes of CARACAL 2026.11.29">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.24.0</h3>
+          <time datetime="2026-11-29">29 November 2026</time>
+          <p><b>Switch the screen off and on, and see what happened</b> Switch the screen off / on is now a button next to the playback controls of a device (it used to sit under Manage). For one device Fleet waits for the result and tells what happened.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.24.0" aria-label="Release notes of CARACAL Fleet 4.24.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.23.0</h3>
+          <time datetime="2026-11-13">13 November 2026</time>
+          <p><b>Several on one screen</b> Add → Several on one screen in the playlist of a device or a global playlist: pick a layout (two side by side, two stacked, three, one large and two small, four) and put a website or a widget (clock, weather, news, text…) into each cell.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.23.0" aria-label="Release notes of CARACAL Fleet 4.23.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.11.13</h3>
+          <time datetime="2026-11-13">13 November 2026</time>
+          <p><b>Several on one screen</b> A new playlist item puts two, three or four websites or widgets on the screen at once: two side by side, two stacked, three side by side, one large and two small or four.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.11.13" aria-label="Release notes of CARACAL 2026.11.13">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.11.04.1</h3>
+          <time datetime="2026-11-04">4 November 2026</time>
+          <p><b>Watchers with any request</b> A watcher is no longer limited to a plain GET.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.11.04.1" aria-label="Release notes of CARACAL 2026.11.04.1">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.22.0</h3>
+          <time datetime="2026-11-04">4 November 2026</time>
+          <p><b>Watchers with any request</b> The watcher dialog has a method (GET, POST, PUT, PATCH), a request body with its Content-Type, more headers and field values to levels (e.g. 5=critical, 4=critical, 3=warning).</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.22.0" aria-label="Release notes of CARACAL Fleet 4.22.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-elenvar" href="../elenvar/">Elenvar</a> 1.2.0</h3>
+          <time datetime="2026-11-02">2 November 2026</time>
+          <p>Support for older NVR firmware whose RTSP sign-in go2rtc cannot complete (previews and downloads worked, but live view and playback reported a wrong user name or password).</p>
+          <a class="notes" href="https://github.com/Gelluithor/Elenvar/releases/tag/v1.2.0" aria-label="Release notes of Elenvar 1.2.0">Release notes</a>
+        </li>
+      </ol>
+      <h2>October 2026</h2>
+      <ol class="releases">
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.21.0</h3>
+          <time datetime="2026-10-25">25 October 2026</time>
+          <p><b>Screen layout</b> A device can show a side panel and a bar at the bottom next to its playlist, each with its own widget (clock, weather, news, QR code, calendar…). A dialog with a preview sets the width, height and side; it works for one device or many at once.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.21.0" aria-label="Release notes of CARACAL Fleet 4.21.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.10.25</h3>
+          <time datetime="2026-10-25">25 October 2026</time>
+          <p><b>Screen layout</b> The player setting layout adds a side panel and a bar at the bottom next to the playlist, each showing a widget. The playlist gets the rest of the screen. The zones pause during an emergency message, and the player applies a new layout by itself.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.10.25" aria-label="Release notes of CARACAL 2026.10.25">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-tirnix" href="../tirnix/">Tirnix</a> 0.2.0</h3>
+          <time datetime="2026-10-23">23 October 2026</time>
+          <p>Tirnix 0.2.0 makes the diagnostics answer the next question you would ask: not just that something is wrong, but where it happens and which process is behind it.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Tirnix/releases/tag/v0.2.0" aria-label="Release notes of Tirnix 0.2.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.20.0</h3>
+          <time datetime="2026-10-23">23 October 2026</time>
+          <p>A new page puts a full-screen message (evacuation, an outage) on all screens or on chosen locations, groups and devices with one click. It shows right away, for a set time or until it is ended, and then the playlists go on by themselves.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.20.0" aria-label="Release notes of CARACAL Fleet 4.20.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.10.23.1</h3>
+          <time datetime="2026-10-23">23 October 2026</time>
+          <p>The node keeps what the screen showed and for how long (one record per item on the screen, kept for 90 days). CARACAL Fleet collects it through GET /api/fleet/v1/plays.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.10.23.1" aria-label="Release notes of CARACAL 2026.10.23.1">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-tirnix" href="../tirnix/">Tirnix</a> 0.1.0</h3>
+          <time datetime="2026-10-23">23 October 2026</time>
+          <p>The first release of Tirnix: a lightweight terminal UI that monitors a Linux system, spots common problems and explains how to confirm them.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Tirnix/releases/tag/v0.1.0" aria-label="Release notes of Tirnix 0.1.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.10.23</h3>
+          <time datetime="2026-10-23">23 October 2026</time>
+          <p>Security update. No new features, no changes to data or settings.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.10.23" aria-label="Release notes of CARACAL 2026.10.23">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.19.1</h3>
+          <time datetime="2026-10-23">23 October 2026</time>
+          <p>Security update. No new features, no changes to data or settings.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.19.1" aria-label="Release notes of CARACAL Fleet 4.19.1">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-elenvar" href="../elenvar/">Elenvar</a> 1.1.1</h3>
+          <time datetime="2026-10-23">23 October 2026</time>
+          <p>Running behind an existing Traefik: docker-compose.traefik.yml and a step-by-step guide in the README.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Elenvar/releases/tag/v1.1.1" aria-label="Release notes of Elenvar 1.1.1">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-elenvar" href="../elenvar/">Elenvar</a> 1.1.0</h3>
+          <time datetime="2026-10-22">22 October 2026</time>
+          <p>English language support across the whole interface, server error messages, monitoring events, device states and the audit log.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Elenvar/releases/tag/v1.1.0" aria-label="Release notes of Elenvar 1.1.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-elenvar" href="../elenvar/">Elenvar</a> 1.0.0</h3>
+          <time datetime="2026-10-22">22 October 2026</time>
+          <p>Initial release.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Elenvar/releases/tag/v1.0.0" aria-label="Release notes of Elenvar 1.0.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.19.0</h3>
+          <time datetime="2026-10-14">14 October 2026</time>
+          <p>Twelve permissions instead of four fixed roles: view, control, content, schedule, device management, updates, terminal (for devices) and installation, notification API, audit, users, settings (for the whole system).</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.19.0" aria-label="Release notes of CARACAL Fleet 4.19.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.10.14</h3>
+          <time datetime="2026-10-14">14 October 2026</time>
+          <p>Every item can play only from / until a time (valid_from, valid_until, Unix time, so the time zone of the container does not matter). The player leaves out an item outside its validity.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.10.14" aria-label="Release notes of CARACAL 2026.10.14">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.18.0</h3>
+          <time datetime="2026-10-14">14 October 2026</time>
+          <p>Telegram is a new channel in Settings → Alerts → Add channel.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.18.0" aria-label="Release notes of CARACAL Fleet 4.18.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.17.0</h3>
+          <time datetime="2026-10-14">14 October 2026</time>
+          <p>Fleet checks once a day whether a newer version of its own image is in the registry and shows it to administrators on the overview, with the release notes.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.17.0" aria-label="Release notes of CARACAL Fleet 4.17.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.10.13</h3>
+          <time datetime="2026-10-14">14 October 2026</time>
+          <p>A new item type, Camera, plays live RTSP streams in the playlist: one stream full screen or several in a grid (automatic, or two side by side), optionally with the sound of the first stream.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.10.13" aria-label="Release notes of CARACAL 2026.10.13">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.16.1</h3>
+          <time datetime="2026-10-12">12 October 2026</time>
+          <p>Two-factor sign-in: the QR code shown when turning it on was cropped and could not be scanned. It now scales as a whole and has the white border scanners need.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.16.1" aria-label="Release notes of CARACAL Fleet 4.16.1">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.16.0</h3>
+          <time datetime="2026-10-12">12 October 2026</time>
+          <p><b>Schedule</b> A new Schedule page with two clearly separate tools.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.16.0" aria-label="Release notes of CARACAL Fleet 4.16.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.10.12.1</h3>
+          <time datetime="2026-10-12">12 October 2026</time>
+          <p><b>Black screen watch</b> Once a minute the overlay checks whether the whole screen is black and tells the app. A website that keeps the screen black for five minutes gets the player restarted (at most every 30 minutes); a black picture or video is left alone, it may be meant so.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.10.12.1" aria-label="Release notes of CARACAL 2026.10.12.1">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-fleet" href="../fleet/">CARACAL Fleet</a> 4.15.0</h3>
+          <time datetime="2026-10-12">12 October 2026</time>
+          <p><b>Diagnostics for nodes with a black screen</b> When a screen shows nothing, the screen cannot tell you why. Device → Manage → Diagnostics asks the agent for a report of the node and points out the usual causes.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.15.0" aria-label="Release notes of CARACAL Fleet 4.15.0">Release notes</a>
+        </li>
+        <li>
+          <h3><a class="c-caracal" href="../caracal/">CARACAL</a> 2026.10.12</h3>
+          <time datetime="2026-10-12">12 October 2026</time>
+          <p><b>Websites in dark mode</b> CARACAL can now show websites and Grafana dashboards dark.</p>
+          <a class="notes" href="https://github.com/Gelluithor/Caracal/releases/tag/v2026.10.12" aria-label="Release notes of CARACAL 2026.10.12">Release notes</a>
+        </li>
+      </ol>
+<!-- /releases -->
+  </div>
+</main>
+
+<div class="wrap">
+  <aside class="support" id="support" aria-label="Support with Bitcoin">
+    <img src="../assets/bitcoin.svg" alt="">
+    <div>
+      <p>These tools are free. If they are useful to you, you can support their development with Bitcoin.</p>
+      <p class="addr"><a href="bitcoin:bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x" id="btc">bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x</a> <button type="button" data-copy="btc">Copy</button></p>
+      <details><summary>Show QR code</summary><img src="../assets/bitcoin-qr.svg" alt="QR code with the Bitcoin address" width="180" height="180" loading="lazy"></details>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span>Built and maintained by <a href="../">Gelluithor</a> in the Czech Republic.</span>
+      <span><a href="../guides/">Guides</a> · <a href="../news/">News</a> · <a href="https://github.com/Gelluithor">GitHub</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

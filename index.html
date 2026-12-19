@@ -18,6 +18,7 @@
 <meta name="twitter:description" content="Self-hosted, open-source tools for screens, cameras, Linux servers and Bitcoin nodes. Digital signage for Raspberry Pi, central management for Hikvision NVRs, a diagnostic TUI for Linux and a calm panel for your own Bitcoin node.">
 <meta name="twitter:image" content="https://gelluithor.dev/og/hub.png">
 <link rel="canonical" href="https://gelluithor.dev/">
+<link rel="alternate" type="application/rss+xml" title="Gelluithor Tools: releases" href="news/feed.xml">
 <link rel="icon" href="icons/hub.svg" type="image/svg+xml">
 <link rel="icon" href="icons/hub-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="icons/hub-180.png">
@@ -223,6 +224,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 footer a { color: var(--ink); }
 .top nav a.btc { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
 .btc img { width: 18px; height: 18px; }
+.guides { padding-block: 72px 0; }
+.guides ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.guides li { border-bottom: 1px solid var(--line); }
+.guides li a { display: block; padding: 16px 0; font-weight: 600; text-decoration: none; }
+.guides li a:hover { text-decoration: underline; }
+.support details { margin-top: 8px; }
+.support summary { cursor: pointer; font-size: 14px; color: var(--muted); width: fit-content; }
+.support details img { width: 180px; height: 180px; margin-top: 10px; border-radius: 8px; }
 .support { display: flex; align-items: center; gap: 16px; margin-top: 64px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 24px; }
 .support > img { width: 40px; height: 40px; flex: none; }
 .support div { min-width: 0; }
@@ -309,6 +318,8 @@ footer a { color: var(--ink); }
       <a href="#elenvar">Elenvar</a>
       <a href="#tirnix">Tirnix</a>
       <a href="#mirian">Mirian</a>
+      <a href="guides/">Guides</a>
+      <a href="news/">News</a>
       <a href="https://github.com/Gelluithor">GitHub</a>
       <a class="btc" href="#support"><img src="assets/bitcoin.svg" alt="">Support</a>
     </nav>
@@ -329,15 +340,15 @@ footer a { color: var(--ink); }
             <tr><th>Project</th><th>Looks after</th><th>Latest</th><th>Runs as</th><th>Platforms</th></tr>
           </thead>
           <tbody>
-            <tr data-href="#caracal"><td><span class="dot"></span><a class="c-caracal" href="caracal/">caracal</a></td><td>one signage screen</td><td>2026.12.14</td><td>docker or native</td><td class="dim">Raspberry Pi 4/5 · PC</td></tr>
-            <tr data-href="#caracal"><td><span class="dot"></span><a class="c-caracal" href="fleet/">caracal-fleet</a></td><td>every screen at once</td><td>4.26.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
-            <tr data-href="#elenvar"><td><span class="dot"></span><a class="c-elenvar" href="elenvar/">elenvar</a></td><td>Hikvision NVRs and cameras</td><td>1.2.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
-            <tr data-href="#tirnix"><td><span class="dot"></span><a class="c-tirnix" href="tirnix/">tirnix</a></td><td>a Linux server</td><td>0.2.0</td><td>1.5 MB static binary</td><td class="dim">x86_64 · aarch64</td></tr>
-            <tr data-href="#mirian"><td><span class="dot"></span><a class="c-mirian" href="mirian/">mirian</a></td><td>your Bitcoin node</td><td>0.3.1</td><td>binary or Mirian OS</td><td class="dim">x86_64 · aarch64</td></tr>
+            <tr data-href="#caracal"><td><span class="dot"></span><a class="c-caracal" href="caracal/">caracal</a></td><td>one signage screen</td><td data-version="caracal">2026.12.14</td><td>docker or native</td><td class="dim">Raspberry Pi 4/5 · PC</td></tr>
+            <tr data-href="#caracal"><td><span class="dot"></span><a class="c-caracal" href="fleet/">caracal-fleet</a></td><td>every screen at once</td><td data-version="fleet">4.26.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
+            <tr data-href="#elenvar"><td><span class="dot"></span><a class="c-elenvar" href="elenvar/">elenvar</a></td><td>Hikvision NVRs and cameras</td><td data-version="elenvar">1.2.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
+            <tr data-href="#tirnix"><td><span class="dot"></span><a class="c-tirnix" href="tirnix/">tirnix</a></td><td>a Linux server</td><td data-version="tirnix">0.2.0</td><td>1.5 MB static binary</td><td class="dim">x86_64 · aarch64</td></tr>
+            <tr data-href="#mirian"><td><span class="dot"></span><a class="c-mirian" href="mirian/">mirian</a></td><td>your Bitcoin node</td><td data-version="mirian">0.3.1</td><td>binary or Mirian OS</td><td class="dim">x86_64 · aarch64</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="board-cap">All five are free software released on GitHub: GPL-3.0, Mirian AGPL-3.0.</p>
+      <p class="board-cap">All five are free software released on GitHub: GPL-3.0, Mirian AGPL-3.0. <a href="news/">What is new</a></p>
     </div>
   </section>
 
@@ -546,6 +557,16 @@ footer a { color: var(--ink); }
       </div>
     </div>
   </section>
+  <section class="guides" id="guides">
+    <div class="wrap">
+      <h2>Guides</h2>
+      <ul>
+        <li><a href="guides/grafana-dashboard-on-tv-raspberry-pi/">How to show a Grafana dashboard on a TV with a Raspberry Pi</a></li>
+        <li><a href="guides/multiple-hikvision-nvr-one-page/">How to view multiple Hikvision NVRs on one web page</a></li>
+        <li><a href="guides/why-is-my-linux-server-slow/">Why is my Linux server slow? How to find the cause</a></li>
+      </ul>
+    </div>
+  </section>
 </main>
 
 <div class="wrap">
@@ -554,6 +575,7 @@ footer a { color: var(--ink); }
     <div>
       <p>These tools are free. If they are useful to you, you can support their development with Bitcoin.</p>
       <p class="addr"><a href="bitcoin:bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x" id="btc">bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x</a> <button type="button" data-copy="btc">Copy</button></p>
+      <details><summary>Show QR code</summary><img src="assets/bitcoin-qr.svg" alt="QR code with the Bitcoin address" width="180" height="180" loading="lazy"></details>
     </div>
   </aside>
 </div>

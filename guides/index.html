@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guides: Grafana on a TV, Hikvision NVRs, slow Linux servers</title>
+<meta name="description" content="Step-by-step guides: Grafana dashboards on a TV with a Raspberry Pi, several Hikvision NVRs on one page and finding out why a Linux server is slow.">
+<meta property="og:title" content="Guides: Grafana on a TV, Hikvision NVRs, slow Linux servers">
+<meta property="og:description" content="Step-by-step guides: Grafana dashboards on a TV with a Raspberry Pi, several Hikvision NVRs on one page and finding out why a Linux server is slow.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gelluithor.dev/guides/">
+<meta property="og:image" content="https://gelluithor.dev/og/hub.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gelluithor.dev/guides/">
+<link rel="icon" href="../icons/hub.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/hub-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../icons/hub-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/public-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/jetbrains-mono-latin.woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+@font-face { font-family: "Big Shoulders Display"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("../fonts/big-shoulders-display-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Public Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/public-sans-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/public-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Display Fallback"; font-weight: 500 800; src: local("Arial Bold"), local("Arial"); size-adjust: 64.50%; ascent-override: 151.92%; descent-override: 32.55%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 400; src: local("Arial"), local("Arial"); size-adjust: 103.24%; ascent-override: 92.02%; descent-override: 22.28%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial"); size-adjust: 97.50%; ascent-override: 97.43%; descent-override: 23.59%; line-gap-override: 0%; }
+:root {
+  --bg: #eef0f3;
+  --surface: #ffffff;
+  --ink: #12161d;
+  --muted: #5a6372;
+  --line: #d5dae2;
+  --screen: #0d1118;
+  --screen-ink: #d8dee8;
+  --caracal: #d9700a;
+  --elenvar: #a8801f;
+  --tirnix: #178a4a;
+  --mirian: #9a6400;
+  /* the same colours, dark enough for small text */
+  --caracal-text: #a55508; --elenvar-text: #856518; --tirnix-text: #147a41; --mirian-text: #925f00;
+  --ok: #1f9d55;
+  --display: "Big Shoulders Display", "Display Fallback", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Public Sans", "Body Fallback", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --wrap: 1120px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #9aa3b5; --line: #232b3a;
+    --screen: #06080c; --screen-ink: #d8dee8;
+    --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --mirian: #ffc93c; --caracal-text: var(--caracal); --elenvar-text: var(--elenvar); --tirnix-text: var(--tirnix); --mirian-text: var(--mirian); --ok: #34c759;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #9aa3b5; --line: #232b3a;
+  --screen: #06080c; --screen-ink: #d8dee8;
+  --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --mirian: #ffc93c; --caracal-text: var(--caracal); --elenvar-text: var(--elenvar); --tirnix-text: var(--tirnix); --mirian-text: var(--mirian); --ok: #34c759;
+  color-scheme: dark;
+}
+:root { --accent: #d9700a; --accent-text: #a55508; --on-accent: #1a0d00; --screen-muted: #98a2b5; --display-case: uppercase; --display-track: .01em; --display-weight: 800; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #f98a12; --accent-text: var(--accent); } }
+:root[data-theme="dark"] { --accent: #f98a12; --accent-text: var(--accent); }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Gelluithor Tools",
+     "item": "https://gelluithor.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://gelluithor.dev/guides/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../"><img src="../icons/hub.svg" alt="" width="28" height="28">Gelluithor</a>
+    <nav aria-label="Page">
+      <a href="./">Guides</a>
+      <a href="../news/">News</a>
+      <a href="../">All projects</a>
+      <a class="btc" href="#support"><img src="../assets/bitcoin.svg" alt="">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../">Gelluithor Tools</a></p>
+  <div class="prose">
+    <h1>Guides</h1>
+    <p class="lead">Step-by-step answers to problems these tools were made for. Each one starts with what you can do without them.</p>
+  </div>
+  <ul class="cards">
+      <li><a href="grafana-dashboard-on-tv-raspberry-pi/"><b>How to show a Grafana dashboard on a TV with a Raspberry Pi</b><span>Put Grafana dashboards on a TV with a Raspberry Pi: kiosk mode, access without a login, rotating several dashboards and keeping the screen running.</span></a></li>
+      <li><a href="multiple-hikvision-nvr-one-page/"><b>How to view multiple Hikvision NVRs on one web page</b><span>See cameras from several Hikvision NVRs in one browser window: prepare the recorders, run a self-hosted server with Docker and fix the usual video problems.</span></a></li>
+      <li><a href="why-is-my-linux-server-slow/"><b>Why is my Linux server slow? How to find the cause</b><span>Find out why a Linux server is slow: check load, CPU, memory, disk and network in the right order, with commands and what their numbers mean.</span></a></li>
+  </ul>
+</main>
+
+<div class="wrap">
+  <aside class="support" id="support" aria-label="Support with Bitcoin">
+    <img src="../assets/bitcoin.svg" alt="">
+    <div>
+      <p>These tools are free. If they are useful to you, you can support their development with Bitcoin.</p>
+      <p class="addr"><a href="bitcoin:bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x" id="btc">bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x</a> <button type="button" data-copy="btc">Copy</button></p>
+      <details><summary>Show QR code</summary><img src="../assets/bitcoin-qr.svg" alt="QR code with the Bitcoin address" width="180" height="180" loading="lazy"></details>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span>Built and maintained by <a href="../">Gelluithor</a> in the Czech Republic.</span>
+      <span><a href="../guides/">Guides</a> · <a href="../news/">News</a> · <a href="https://github.com/Gelluithor">GitHub</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

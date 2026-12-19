@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why is my Linux server slow? How to find the cause</title>
+<meta name="description" content="Find out why a Linux server is slow: check load, CPU, memory, disk and network in the right order, with commands and what their numbers mean.">
+<meta property="og:title" content="Why is my Linux server slow? How to find the cause">
+<meta property="og:description" content="Find out why a Linux server is slow: check load, CPU, memory, disk and network in the right order, with commands and what their numbers mean.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gelluithor.dev/guides/why-is-my-linux-server-slow/">
+<meta property="og:image" content="https://gelluithor.dev/og/tirnix.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gelluithor.dev/guides/why-is-my-linux-server-slow/">
+<link rel="icon" href="../../icons/tirnix.svg" type="image/svg+xml">
+<link rel="icon" href="../../icons/tirnix-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../../icons/tirnix-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../../fonts/jetbrains-mono-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../fonts/ibm-plex-sans-latin.woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../../fonts/ibm-plex-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../../fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Display Fallback"; font-weight: 500 800; src: local("Courier New Bold"), local("Courier New"); size-adjust: 100.98%; ascent-override: 101.01%; descent-override: 29.71%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 400; src: local("Arial"), local("Arial"); size-adjust: 101.79%; ascent-override: 100.21%; descent-override: 26.52%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial"); size-adjust: 97.06%; ascent-override: 105.08%; descent-override: 27.82%; line-gap-override: 0%; }
+:root {
+  --bg: #0b0e18; --surface: #111627; --ink: #e2e8f0; --muted: #8b97b0; --line: #222a44;
+  --accent: #4ade80; --on-accent: #06210f;
+  --screen: #0f1424; --screen-ink: #e2e8f0; --screen-muted: #7c89a8;
+  --cyan: #22d3ee; --yellow: #facc15; --red: #f87171;
+  --display: "JetBrains Mono", "Display Fallback", ui-monospace, Menlo, Consolas, monospace;
+  --body: "IBM Plex Sans", "Body Fallback", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display-case: none; --display-track: -.02em; --display-weight: 800;
+  color-scheme: dark;
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "Why is my Linux server slow? How to find the cause",
+   "description": "Find out why a Linux server is slow: check load, CPU, memory, disk and network in the right order, with commands and what their numbers mean.",
+   "url": "https://gelluithor.dev/guides/why-is-my-linux-server-slow/",
+   "mainEntityOfPage": "https://gelluithor.dev/guides/why-is-my-linux-server-slow/",
+   "image": "https://gelluithor.dev/og/tirnix.png",
+   "inLanguage": "en",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "Gelluithor",
+    "url": "https://gelluithor.dev/"
+   },
+   "about": {
+    "@id": "https://gelluithor.dev/tirnix/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Gelluithor Tools",
+     "item": "https://gelluithor.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://gelluithor.dev/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Why is my Linux server slow? How to find the cause",
+     "item": "https://gelluithor.dev/guides/why-is-my-linux-server-slow/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../../tirnix/"><img src="../../icons/tirnix.svg" alt="" width="28" height="28">Tirnix</a>
+    <nav aria-label="Page">
+      <a href="../../tirnix/">Tirnix</a>
+      <a href="../">Guides</a>
+      <a href="../../news/">News</a>
+      <a href="../../">All projects</a>
+      <a class="btc" href="#support"><img src="../../assets/bitcoin.svg" alt="">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Gelluithor Tools</a> / <a href="../../guides/">Guides</a></p>
+  <article class="prose">
+    <h1>Why is my Linux server slow? <em>How to find the cause</em></h1>
+    <p class="lead">A slow server is short of one of four things: processor time, memory, disk speed or network. This guide checks them in an order that rules out the most with the fewest commands.</p>
+<h2 id="first">1. Look at the load and the CPU together</h2>
+<div class="cmd">
+<header><span>Load and where the time goes</span><button type="button" data-copy="c1">Copy</button></header>
+<pre id="c1"><span class="p">$ </span>uptime
+<span class="p">$ </span>nproc
+<span class="p">$ </span>vmstat 1 5</pre>
+</div>
+<p>Load counts tasks that run or wait, and on Linux it includes tasks waiting for the disk. Compare it with the number of CPUs from <code>nproc</code>. Then read <code>vmstat</code>, and skip its first line, which is an average since the start of the system.</p>
+<div class="table"><table>
+<thead><tr><th>What you see</th><th>What it means</th><th>Go to</th></tr></thead>
+<tbody>
+<tr><td>us + sy near 100</td><td>The processor is the limit.</td><td><a href="#cpu">CPU</a></td></tr>
+<tr><td>High load, CPU mostly idle</td><td>Tasks wait for something, usually a disk or NFS.</td><td><a href="#disk">Disk</a></td></tr>
+<tr><td>wa of 20 or more</td><td>The processor waits for the disk.</td><td><a href="#disk">Disk</a></td></tr>
+<tr><td>si and so above zero all the time</td><td>Memory ran out and the system is swapping.</td><td><a href="#memory">Memory</a></td></tr>
+<tr><td>st of 10 or more</td><td>A virtual machine is not getting the CPU time it asks for. The fix is on the host.</td><td>Your provider</td></tr>
+<tr><td>Nothing stands out</td><td>The server itself has capacity.</td><td><a href="#network">Network</a></td></tr>
+</tbody></table></div>
+
+<h2 id="cpu">2. CPU: who is using it</h2>
+<div class="cmd">
+<header><span>Processes by CPU</span><button type="button" data-copy="c2">Copy</button></header>
+<pre id="c2"><span class="p">$ </span>top -o %CPU
+<span class="p">$ </span>ps -eo pid,user,%cpu,etime,args --sort=-%cpu | head</pre>
+</div>
+<p>In <code>top</code>, press <code>1</code> to see each core. One core at 100 % while the others are idle means a program that cannot use more of them; a server with more cores will not help. Note that <code>ps</code> shows the average over the life of the process, so use <code>top</code> for what happens now.</p>
+
+<h2 id="memory">3. Memory: look at available, not free</h2>
+<div class="cmd">
+<header><span>Memory and killed processes</span><button type="button" data-copy="c3">Copy</button></header>
+<pre id="c3"><span class="p">$ </span>free -h
+<span class="p">$ </span>ps -eo pid,user,rss,args --sort=-rss | head
+<span class="p">$ </span>journalctl -k | grep -i 'out of memory'</pre>
+</div>
+<p>Linux uses spare memory as a disk cache, so a small <code>free</code> number is normal. The <code>available</code> column matters: below 10 % of the total, things start to slow down. Used swap alone is not a problem; constant traffic in <code>si</code> and <code>so</code> is.</p>
+<p>If the last command finds something, the kernel has been killing processes to free memory. That explains services that restart for no visible reason.</p>
+
+<h2 id="disk">4. Disk: full, or just busy</h2>
+<div class="cmd">
+<header><span>Space, inodes and activity</span><button type="button" data-copy="c4">Copy</button></header>
+<pre id="c4"><span class="p">$ </span>df -h
+<span class="p">$ </span>df -i
+<span class="p">$ </span>iostat -xz 1 3    <span class="c"># from the sysstat package</span>
+<span class="p">$ </span>sudo iotop -o     <span class="c"># which process reads and writes</span></pre>
+</div>
+<ul>
+<li><b>Full:</b> above 90 % find what grew with <code>sudo du -xh --max-depth=2 / | sort -h | tail -20</code>.</li>
+<li><b>Full of small files:</b> <code>df -i</code> at 100 % gives the same "No space left on device" although <code>df -h</code> shows free space.</li>
+<li><b>Space did not come back after deleting:</b> a running process still holds the file. <code>sudo lsof +L1</code> names it; restart that process.</li>
+<li><b>Busy:</b> in <code>iostat</code> watch <code>r_await</code> and <code>w_await</code>, the time a request takes in milliseconds. On an SSD tens of milliseconds are a lot. High <code>%util</code> alone does not mean much on SSDs, which handle many requests at once.</li>
+</ul>
+
+<h2 id="network">5. Network: losses, not speed</h2>
+<div class="cmd">
+<header><span>Connections and errors</span><button type="button" data-copy="c5">Copy</button></header>
+<pre id="c5"><span class="p">$ </span>ss -s
+<span class="p">$ </span>ip -s link
+<span class="p">$ </span>nstat -az TcpRetransSegs TcpExtListenDrops</pre>
+</div>
+<p>Run the last command twice and compare the numbers. Growing <code>TcpRetransSegs</code> means packets get lost on the way. Growing <code>TcpExtListenDrops</code> means an application does not accept connections fast enough: clients wait although the server looks idle. Growing errors in <code>ip -s link</code> point to a cable, a port or a driver.</p>
+
+<h2 id="tool">The same checks in one command</h2>
+<p><a href="../../tirnix/">Tirnix</a> is a free tool that runs these checks for you. It is one small program:</p>
+<div class="cmd">
+<header><span>Sample for 30 seconds and report</span><button type="button" data-copy="c6">Copy</button></header>
+<pre id="c6"><span class="p">$ </span>tirnix report --seconds 30</pre>
+</div>
+<p>For each problem it prints what it measured, what could cause it and a command to confirm it:</p>
+<div class="cmd"><pre tabindex="0" aria-label="Example output">[WARN] Filesystem /data is 94% full
+  measured: 9.44 MiB used, 572 KiB available of 10.0 MiB (tmpfs on tmpfs).
+  possible cause: Growing log files or journals.
+  …
+  verify: du -xh --max-depth=2 /data 2&gt;/dev/null | sort -h | tail -20</pre></div>
+<p>Run <code>tirnix</code> without arguments for the live view. If the server is slow only sometimes, <code>tirnix logger start</code> records the numbers in the background, so you can look at last night in the morning. <a href="../../tirnix/#install">How to install it</a>.</p>
+
+<h2 id="before">Before you change anything</h2>
+<p>Write the numbers down first. Change one thing, measure again and compare. Restarting the server often helps for a while, but it also erases the evidence.</p>
+    <h2 id="next">Where to go next</h2>
+    <ul>
+      <li><a href="../../tirnix/">Tirnix: Linux monitoring in the terminal</a></li>
+      <li><a href="../../mirian/">Mirian: a panel for your own Bitcoin node</a></li>
+      <li><a href="../">All guides</a></li>
+    </ul>
+  </article>
+</main>
+
+<div class="wrap">
+  <aside class="support" id="support" aria-label="Support with Bitcoin">
+    <img src="../../assets/bitcoin.svg" alt="">
+    <div>
+      <p>These tools are free. If they are useful to you, you can support their development with Bitcoin.</p>
+      <p class="addr"><a href="bitcoin:bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x" id="btc">bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x</a> <button type="button" data-copy="btc">Copy</button></p>
+      <details><summary>Show QR code</summary><img src="../../assets/bitcoin-qr.svg" alt="QR code with the Bitcoin address" width="180" height="180" loading="lazy"></details>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span>Built and maintained by <a href="../../">Gelluithor</a> in the Czech Republic.</span>
+      <span><a href="../../guides/">Guides</a> · <a href="../../news/">News</a> · <a href="https://github.com/Gelluithor">GitHub</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

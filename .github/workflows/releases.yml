@@ -1,0 +1,41 @@
+name: Versions and news from releases
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commits the updated pages
+  pages: write      # asks GitHub Pages for a build
+
+concurrency: releases
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Read the releases
+        run: python3 tools/update.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit the changes
+        id: commit
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Versions and news from the latest releases'
+          git push origin HEAD:main
+          echo 'pushed=true' >> "$GITHUB_OUTPUT"
+      # a push made with the workflow's own token does not start a Pages build
+      - name: Publish the site
+        if: steps.commit.outputs.pushed == 'true' || github.event_name == 'workflow_dispatch'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
