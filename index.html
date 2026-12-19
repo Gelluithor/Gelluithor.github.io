@@ -21,10 +21,18 @@
 <link rel="icon" href="icons/hub.svg" type="image/svg+xml">
 <link rel="icon" href="icons/hub-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="icons/hub-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/public-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/jetbrains-mono-latin.woff2" crossorigin>
 <style>
+/* Fonts are served from this site. The fallback faces have the same proportions, so the text does not move when the fonts arrive. */
+@font-face { font-family: "Big Shoulders Display"; font-style: normal; font-weight: 600 800; font-display: swap; src: url("fonts/big-shoulders-display-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Public Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/public-sans-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("fonts/public-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Display Fallback"; font-weight: 500 800; src: local("Arial Bold"), local("Arial"); size-adjust: 64.50%; ascent-override: 151.92%; descent-override: 32.55%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 400; src: local("Arial"), local("Arial"); size-adjust: 103.24%; ascent-override: 92.02%; descent-override: 22.28%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial"); size-adjust: 97.50%; ascent-override: 97.43%; descent-override: 23.59%; line-gap-override: 0%; }
 /* Layout: an operations board up top (one row per tool), then one section per tool with its demo in a monitor frame
    and the install command beside it; signal colours of each tool's own brand mark its section. */
 :root {
@@ -39,9 +47,11 @@
   --elenvar: #a8801f;
   --tirnix: #178a4a;
   --mirian: #9a6400;
+  /* the same colours, dark enough for small text */
+  --caracal-text: #a55508; --elenvar-text: #856518; --tirnix-text: #147a41; --mirian-text: #925f00;
   --ok: #1f9d55;
-  --display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
-  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Big Shoulders Display", "Display Fallback", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Public Sans", "Body Fallback", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --wrap: 1120px;
   color-scheme: light;
@@ -50,14 +60,14 @@
   :root:not([data-theme="light"]) {
     --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #9aa3b5; --line: #232b3a;
     --screen: #06080c; --screen-ink: #d8dee8;
-    --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --mirian: #ffc93c; --ok: #34c759;
+    --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --mirian: #ffc93c; --caracal-text: var(--caracal); --elenvar-text: var(--elenvar); --tirnix-text: var(--tirnix); --mirian-text: var(--mirian); --ok: #34c759;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0b0e14; --surface: #121722; --ink: #e7ebf2; --muted: #9aa3b5; --line: #232b3a;
   --screen: #06080c; --screen-ink: #d8dee8;
-  --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --mirian: #ffc93c; --ok: #34c759;
+  --caracal: #f98a12; --elenvar: #d9b25c; --tirnix: #4ade80; --mirian: #ffc93c; --caracal-text: var(--caracal); --elenvar-text: var(--elenvar); --tirnix-text: var(--tirnix); --mirian-text: var(--mirian); --ok: #34c759;
   color-scheme: dark;
 }
 
@@ -97,11 +107,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--caracal); outli
   text-transform: uppercase;
   letter-spacing: .01em;
   margin: 0 0 24px;
-  max-width: 14ch;
+  max-width: 6.627em;
   text-wrap: balance;
 }
-.hero h1 span { color: var(--caracal); }
-.hero p.lead { font-size: clamp(18px, 2.2vw, 21px); max-width: 60ch; color: var(--muted); margin: 0; }
+.hero h1 span { color: var(--caracal-text); }
+.hero p.lead { font-size: clamp(18px, 2.2vw, 21px); max-width: 36.71em; color: var(--muted); margin: 0; }
 .hero p.lead strong { color: var(--ink); font-weight: 600; }
 
 /* Operations board */
@@ -146,7 +156,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--caracal); outli
 .project + .project { border-top: 1px solid var(--line); }
 .eyebrow {
   font: 600 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
-  color: var(--accent); margin: 0 0 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  color: var(--accent-text); margin: 0 0 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
 }
 .eyebrow i { font-style: normal; color: var(--muted); }
 .project h2 {
@@ -195,10 +205,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--caracal); outli
 .duo h3 { font: 800 30px/1 var(--display); text-transform: uppercase; margin: 0 0 10px; letter-spacing: .02em; }
 .duo p { margin: 0 0 18px; color: var(--muted); }
 
-#caracal { --accent: var(--caracal); }
-#elenvar { --accent: var(--elenvar); }
-#tirnix { --accent: var(--tirnix); }
-#mirian { --accent: var(--mirian); }
+#caracal { --accent: var(--caracal); --accent-text: var(--caracal-text); }
+#elenvar { --accent: var(--elenvar); --accent-text: var(--elenvar-text); }
+#tirnix { --accent: var(--tirnix); --accent-text: var(--tirnix-text); }
+#mirian { --accent: var(--mirian); --accent-text: var(--mirian-text); }
 
 /* Fit-together diagram */
 .fit { padding-block: 88px 40px; border-top: 1px solid var(--line); }
@@ -354,7 +364,7 @@ footer a { color: var(--ink); }
       <div class="grid">
         <figure class="monitor" style="margin:0">
           <div class="bar">caracal-fleet · overview</div>
-          <video controls muted loop playsinline preload="none" width="960" height="600" poster="media/fleet.webp"
+          <video controls muted loop playsinline preload="none" width="960" height="600" poster="media/fleet-800.webp"
                aria-label="CARACAL Fleet: the overview, devices, the screen wall, a global playlist with weather and news widgets, approvals, proof of play and an emergency message on a screen"><source src="media/fleet.webm" type="video/webm"></video>
           <figcaption>Fleet: overview, screen wall, a global playlist with widgets, proof of play and an emergency message.</figcaption>
         </figure>
@@ -392,7 +402,7 @@ footer a { color: var(--ink); }
         </div>
         <figure class="monitor" style="margin:0">
           <div class="bar">caracal · web admin</div>
-          <video controls muted loop playsinline preload="none" width="960" height="600" poster="media/caracal.webp"
+          <video controls muted loop playsinline preload="none" width="960" height="600" poster="media/caracal-800.webp"
                aria-label="CARACAL web administration: the screen now, freezing an item, the playlist, the notification look and a test notification on the screen"><source src="media/caracal.webm" type="video/webm"></video>
           <figcaption>The node's own admin: what the TV shows now, the playlist and a test notification.</figcaption>
         </figure>
@@ -412,7 +422,7 @@ footer a { color: var(--ink); }
       <div class="grid flip">
         <figure class="monitor" style="margin:0">
           <div class="bar">elenvar · live view</div>
-          <video controls muted loop playsinline preload="none" width="1120" height="700" poster="media/elenvar.webp"
+          <video controls muted loop playsinline preload="none" width="1120" height="700" poster="media/elenvar-800.webp"
                aria-label="Elenvar: the overview, live view from four cameras, an enlarged camera, device detail, the recordings timeline and monitoring"><source src="media/elenvar.webm" type="video/webm"></video>
           <figcaption>Live view from four cameras, the recordings timeline and monitoring of each device.</figcaption>
         </figure>
@@ -452,7 +462,7 @@ footer a { color: var(--ink); }
       <div class="grid">
         <figure class="monitor" style="margin:0">
           <div class="bar">tirnix · diagnostics</div>
-          <video controls muted loop playsinline preload="none" width="1240" height="720" poster="media/tirnix.webp"
+          <video controls muted loop playsinline preload="none" width="1240" height="720" poster="media/tirnix-800.webp"
                aria-label="Tirnix: overview, processes, diagnostics with findings, history and settings in a terminal"><source src="media/tirnix.webm" type="video/webm"></video>
           <figcaption>Recorded against a synthetic load: CPU burners, a 97&nbsp;% full tmpfs and 30 zombie processes.</figcaption>
         </figure>

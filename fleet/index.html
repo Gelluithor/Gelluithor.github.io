@@ -21,27 +21,35 @@
 <link rel="icon" href="../icons/fleet.svg" type="image/svg+xml">
 <link rel="icon" href="../icons/fleet-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="../icons/fleet-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/public-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fonts/jetbrains-mono-latin.woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <style>
+/* Fonts are served from this site. The fallback faces have the same proportions, so the text does not move when the fonts arrive. */
+@font-face { font-family: "Big Shoulders Display"; font-style: normal; font-weight: 700 800; font-display: swap; src: url("../fonts/big-shoulders-display-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/public-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Display Fallback"; font-weight: 500 800; src: local("Arial Bold"), local("Arial"); size-adjust: 67.74%; ascent-override: 144.66%; descent-override: 31.00%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 400; src: local("Arial"), local("Arial"); size-adjust: 105.45%; ascent-override: 90.09%; descent-override: 21.81%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial"); size-adjust: 100.58%; ascent-override: 94.46%; descent-override: 22.87%; line-gap-override: 0%; }
 /* Layout: control-room page. Hero thesis and the screen wall demo, then what Fleet does in four groups, the
    zero-touch sequence, the wiring diagram, integrations, API, roles and security. Signal orange of the brand. */
 :root {
+  --h1-max: 7.574em; --lead-max: 35.486em; /* in em, because ch would change with the fallback font */
   --bg: #f4f6fa; --surface: #ffffff; --ink: #0b0e14; --muted: #586174; --line: #dce1ea;
-  --accent: #e8780a; --on-accent: #1a0d00;
+  --accent: #e8780a; --accent-text: #a95807; --on-accent: #1a0d00;
   --screen: #0b0e14; --screen-ink: #e6eaf1; --screen-muted: #8b95a8;
-  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
-  --body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Big Shoulders Display", "Display Fallback", "Arial Narrow", sans-serif;
+  --body: "Public Sans", "Body Fallback", "Segoe UI", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --display-case: uppercase; --display-track: .01em; --display-weight: 800;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #0b0e14; --surface: #121722; --ink: #e8ecf3; --muted: #9aa3b5; --line: #222a39; --accent: #f98a12; --screen: #141a26; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --bg: #0b0e14; --surface: #121722; --ink: #e8ecf3; --muted: #9aa3b5; --line: #222a39; --accent: #f98a12; --accent-text: var(--accent); --screen: #141a26; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --bg: #0b0e14; --surface: #121722; --ink: #e8ecf3; --muted: #9aa3b5; --line: #222a39; --accent: #f98a12; --screen: #141a26; color-scheme: dark; }
+:root[data-theme="dark"] { --bg: #0b0e14; --surface: #121722; --ink: #e8ecf3; --muted: #9aa3b5; --line: #222a39; --accent: #f98a12; --accent-text: var(--accent); --screen: #141a26; color-scheme: dark; }
 
 .diagram { background: var(--screen); border-radius: 14px; overflow-x: auto; padding: 24px; }
 .diagram pre { margin: 0; color: var(--screen-ink); font: 400 13px/1.6 var(--mono); min-width: 820px; }
