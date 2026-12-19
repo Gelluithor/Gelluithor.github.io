@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Elenvar: self-hosted management for Hikvision NVRs and cameras</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Self-hosted central management and monitoring for Hikvision NVRs and cameras: live view from many recorders, a recordings timeline and alerts when a camera goes dark. Docker, GPL-3.0.">
+<meta name="description" content="Self-hosted web interface for Hikvision NVRs, DVRs and IP cameras: live view from many recorders, a recordings timeline and alerts when a camera goes dark.">
 <meta property="og:title" content="Elenvar: one web page for every Hikvision NVR">
 <meta property="og:description" content="Live view from many NVRs in one grid, recordings you can click through, alerts when a camera that matters goes dark. Self-hosted with docker compose.">
 <meta property="og:type" content="website">
@@ -18,7 +18,9 @@
 <meta name="twitter:description" content="Live view from many NVRs in one grid, recordings you can click through, alerts when a camera that matters goes dark. Self-hosted with docker compose.">
 <meta name="twitter:image" content="https://gelluithor.dev/og/elenvar.png">
 <link rel="canonical" href="https://gelluithor.dev/elenvar/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0f16'/%3E%3Cpath d='M4 16c4-6 20-6 24 0-4 6-20 6-24 0z' fill='none' stroke='%23d9b25c' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23d9b25c'/%3E%3C/svg%3E">
+<link rel="icon" href="../icons/elenvar.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/elenvar-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../icons/elenvar-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;600&display=swap">
@@ -55,6 +57,62 @@ h1, h2, h3, .mark { font-stretch: 125%; }
 .diagram pre { margin: 0; color: var(--screen-ink); font: 400 13px/1.6 var(--mono); min-width: 860px; }
 .diagram .g { color: #d9b25c; } .diagram .d { color: var(--screen-muted); }
 </style>
+<link rel="preload" as="image" href="../media/elenvar.webp" fetchpriority="high">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://gelluithor.dev/elenvar/#app",
+   "name": "Elenvar",
+   "description": "Self-hosted web interface for Hikvision NVRs, DVRs and IP cameras: live view from many recorders, a recordings timeline and alerts when a camera goes dark.",
+   "url": "https://gelluithor.dev/elenvar/",
+   "image": "https://gelluithor.dev/og/elenvar.png",
+   "applicationCategory": "SecurityApplication",
+   "operatingSystem": "Linux, Docker",
+   "license": "https://spdx.org/licenses/GPL-3.0-only.html",
+   "downloadUrl": "https://github.com/Gelluithor/Elenvar/releases/latest",
+   "sameAs": "https://github.com/Gelluithor/Elenvar",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@id": "https://gelluithor.dev/#author"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gelluithor.dev/#author",
+   "name": "Gelluithor",
+   "url": "https://gelluithor.dev/",
+   "sameAs": [
+    "https://github.com/Gelluithor"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Gelluithor Tools",
+     "item": "https://gelluithor.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Elenvar",
+     "item": "https://gelluithor.dev/elenvar/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -67,7 +125,7 @@ h1, h2, h3, .mark { font-stretch: 125%; }
       <a href="#prepare">Preparing an NVR</a>
       <a href="#security">Security</a>
       <a href="#start">Install</a>
-      <a href="../index.html">All projects</a>
+      <a href="../">All projects</a>
       <a class="btc" href="#support"><img src="../assets/bitcoin.svg" alt="">Support</a>
     </nav>
   </div>
@@ -97,8 +155,8 @@ h1, h2, h3, .mark { font-stretch: 125%; }
     <div class="wrap showcase">
       <figure class="monitor">
         <div class="osd" aria-hidden="true"><span class="rec">● REC</span><span>CH01–CH16</span><span class="ok">3 NVR ONLINE</span><span>ELENVAR · LIVE</span></div>
-        <img src="https://raw.githubusercontent.com/Gelluithor/Elenvar/main/docs/demo.gif" width="1120" height="700"
-             alt="Elenvar in action: sign-in, the overview, live view from four cameras, an enlarged camera, device detail, the recordings timeline, monitoring and settings">
+        <video controls muted loop playsinline preload="none" width="1120" height="700" poster="../media/elenvar.webp"
+               aria-label="Elenvar in action: sign-in, the overview, live view from four cameras, an enlarged camera, device detail, the recordings timeline, monitoring and settings"><source src="../media/elenvar.webm" type="video/webm"></video>
         <figcaption>Overview, live view from four cameras, an enlarged camera, the recordings timeline and monitoring.</figcaption>
       </figure>
     </div>
@@ -259,6 +317,34 @@ h1, h2, h3, .mark { font-stretch: 125%; }
     </div>
   </section>
 
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Common questions</h2>
+      <div class="cols faq">
+        <div>
+          <h3>Can I watch cameras from several Hikvision NVRs at once?</h3>
+          <p>Yes. The live view is a grid of 1, 4, 9 or 16 tiles, and each tile can show a camera from any NVR, DVR or standalone IP camera you added.</p>
+        </div>
+        <div>
+          <h3>Does the live view need a browser plugin?</h3>
+          <p>No. H.264 video plays directly in the browser. For H.265 cameras your browser can't play, Elenvar can convert the video to H.264 for each device.</p>
+        </div>
+        <div>
+          <h3>Does it work with older Hikvision recorders?</h3>
+          <p>Yes, in many cases. Firmware whose RTSP sign-in fails with a direct connection is detected and read through FFmpeg instead, and a built-in video test explains what a device offers.</p>
+        </div>
+        <div>
+          <h3>Can it alert me when a camera goes offline?</h3>
+          <p>Yes. Mark the cameras that must work and Elenvar reports an outage and its end by e-mail or webhook, for example to Slack, Discord, Mattermost or Home Assistant.</p>
+        </div>
+        <div>
+          <h3>Is Elenvar made by Hikvision?</h3>
+          <p>No. It is an independent open-source project under GPL-3.0 that talks to the devices over ISAPI and RTSP.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="closing" id="start">
     <div class="wrap">
       <div class="box">
@@ -296,11 +382,13 @@ h1, h2, h3, .mark { font-stretch: 125%; }
 <footer>
   <div class="wrap">
     <div>
-      <span>Elenvar is free software under GPL-3.0, by <a href="../index.html">Gelluithor</a>. Not affiliated with Hikvision.</span>
+      <span>Elenvar is free software under GPL-3.0, by <a href="../">Gelluithor</a>. Not affiliated with Hikvision.</span>
       <span>Your recorder misbehaves? An <a href="https://github.com/Gelluithor/Elenvar/issues">issue</a> with the model and firmware helps.</span>
+      <span class="more">Other tools: <a href="../caracal/">digital signage for Raspberry Pi</a>, <a href="../fleet/">digital signage management</a>, <a href="../tirnix/">Linux monitoring in the terminal</a>, <a href="../mirian/">panel for your own Bitcoin node</a>.</span>
     </div>
   </div>
 </footer>
 <script src="../assets/site.js"></script>
+<script src="../assets/demo.js"></script>
 </body>
 </html>

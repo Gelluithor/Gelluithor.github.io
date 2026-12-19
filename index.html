@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gelluithor Tools: self-hosted, open-source tools for screens, cameras and servers</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Self-hosted, open-source tools for the screens, cameras, Linux servers and Bitcoin nodes you already run: CARACAL digital signage, CARACAL Fleet, Elenvar, Tirnix and Mirian.">
+<meta name="description" content="Free, self-hosted tools for digital signage on Raspberry Pi, Hikvision cameras, Linux monitoring and Bitcoin nodes. Open source, on your own hardware.">
 <meta property="og:title" content="Gelluithor Tools">
 <meta property="og:description" content="Self-hosted, open-source tools for screens, cameras, Linux servers and Bitcoin nodes. Digital signage for Raspberry Pi, central management for Hikvision NVRs, a diagnostic TUI for Linux and a calm panel for your own Bitcoin node.">
 <meta property="og:type" content="website">
@@ -18,7 +18,9 @@
 <meta name="twitter:description" content="Self-hosted, open-source tools for screens, cameras, Linux servers and Bitcoin nodes. Digital signage for Raspberry Pi, central management for Hikvision NVRs, a diagnostic TUI for Linux and a calm panel for your own Bitcoin node.">
 <meta name="twitter:image" content="https://gelluithor.dev/og/hub.png">
 <link rel="canonical" href="https://gelluithor.dev/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311151c'/%3E%3Cpath d='M6 20h5l3-8 4 12 3-6h5' fill='none' stroke='%23f98a12' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="icons/hub.svg" type="image/svg+xml">
+<link rel="icon" href="icons/hub-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="icons/hub-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -160,7 +162,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--caracal); outli
 .monitor { background: var(--screen); border-radius: 14px; padding: 10px; }
 .monitor .bar { display: flex; align-items: center; gap: 6px; padding: 2px 6px 10px; font: 400 12px/1 var(--mono); color: #7c879b; }
 .monitor .bar::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.monitor img { border-radius: 6px; width: 100%; height: auto; background: #0a0d13; }
+.monitor img, .monitor video { border-radius: 6px; width: 100%; height: auto; background: #0a0d13; }
 .monitor figcaption { font-size: 13px; color: #7c879b; padding: 10px 6px 2px; line-height: 1.45; }
 
 .features { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 14px; }
@@ -222,6 +224,70 @@ footer a { color: var(--ink); }
 .support button:hover { border-color: #f7931a; }
 
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://gelluithor.dev/#site",
+   "name": "Gelluithor Tools",
+   "alternateName": "Gelluithor",
+   "url": "https://gelluithor.dev/",
+   "description": "Free, self-hosted tools for digital signage on Raspberry Pi, Hikvision cameras, Linux monitoring and Bitcoin nodes. Open source, on your own hardware.",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://gelluithor.dev/#author"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gelluithor.dev/#author",
+   "name": "Gelluithor",
+   "url": "https://gelluithor.dev/",
+   "sameAs": [
+    "https://github.com/Gelluithor"
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "name": "Projects",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "CARACAL",
+     "url": "https://gelluithor.dev/caracal/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "CARACAL Fleet",
+     "url": "https://gelluithor.dev/fleet/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Elenvar",
+     "url": "https://gelluithor.dev/elenvar/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Tirnix",
+     "url": "https://gelluithor.dev/tirnix/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "Mirian",
+     "url": "https://gelluithor.dev/mirian/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -253,11 +319,11 @@ footer a { color: var(--ink); }
             <tr><th>Project</th><th>Looks after</th><th>Latest</th><th>Runs as</th><th>Platforms</th></tr>
           </thead>
           <tbody>
-            <tr data-href="#caracal"><td><span class="dot"></span><a class="c-caracal" href="caracal/index.html">caracal</a></td><td>one signage screen</td><td>2026.10.25</td><td>docker or native</td><td class="dim">Raspberry Pi 4/5 · PC</td></tr>
-            <tr data-href="#caracal"><td><span class="dot"></span><a class="c-caracal" href="fleet/index.html">caracal-fleet</a></td><td>every screen at once</td><td>4.21.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
-            <tr data-href="#elenvar"><td><span class="dot"></span><a class="c-elenvar" href="elenvar/index.html">elenvar</a></td><td>Hikvision NVRs and cameras</td><td>1.2.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
-            <tr data-href="#tirnix"><td><span class="dot"></span><a class="c-tirnix" href="tirnix/index.html">tirnix</a></td><td>a Linux server</td><td>0.2.0</td><td>1.5 MB static binary</td><td class="dim">x86_64 · aarch64</td></tr>
-            <tr data-href="#mirian"><td><span class="dot"></span><a class="c-mirian" href="mirian/index.html">mirian</a></td><td>your Bitcoin node</td><td>0.3.0</td><td>binary or Mirian OS</td><td class="dim">x86_64 · aarch64</td></tr>
+            <tr data-href="#caracal"><td><span class="dot"></span><a class="c-caracal" href="caracal/">caracal</a></td><td>one signage screen</td><td>2026.12.14</td><td>docker or native</td><td class="dim">Raspberry Pi 4/5 · PC</td></tr>
+            <tr data-href="#caracal"><td><span class="dot"></span><a class="c-caracal" href="fleet/">caracal-fleet</a></td><td>every screen at once</td><td>4.26.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
+            <tr data-href="#elenvar"><td><span class="dot"></span><a class="c-elenvar" href="elenvar/">elenvar</a></td><td>Hikvision NVRs and cameras</td><td>1.2.0</td><td>docker compose</td><td class="dim">amd64 · arm64</td></tr>
+            <tr data-href="#tirnix"><td><span class="dot"></span><a class="c-tirnix" href="tirnix/">tirnix</a></td><td>a Linux server</td><td>0.2.0</td><td>1.5 MB static binary</td><td class="dim">x86_64 · aarch64</td></tr>
+            <tr data-href="#mirian"><td><span class="dot"></span><a class="c-mirian" href="mirian/">mirian</a></td><td>your Bitcoin node</td><td>0.3.1</td><td>binary or Mirian OS</td><td class="dim">x86_64 · aarch64</td></tr>
           </tbody>
         </table>
       </div>
@@ -288,8 +354,8 @@ footer a { color: var(--ink); }
       <div class="grid">
         <figure class="monitor" style="margin:0">
           <div class="bar">caracal-fleet · overview</div>
-          <img src="https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/docs/fleet.gif" loading="lazy" width="960" height="600"
-               alt="CARACAL Fleet: the overview, devices, the screen wall, a global playlist with weather and news widgets, approvals, proof of play and an emergency message on a screen">
+          <video controls muted loop playsinline preload="none" width="960" height="600" poster="media/fleet.webp"
+               aria-label="CARACAL Fleet: the overview, devices, the screen wall, a global playlist with weather and news widgets, approvals, proof of play and an emergency message on a screen"><source src="media/fleet.webm" type="video/webm"></video>
           <figcaption>Fleet: overview, screen wall, a global playlist with widgets, proof of play and an emergency message.</figcaption>
         </figure>
         <div>
@@ -308,8 +374,8 @@ footer a { color: var(--ink); }
           </div>
           <div class="links">
             <a class="btn primary" href="https://github.com/Gelluithor/Caracal-Fleet"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>CARACAL Fleet</a>
-            <a class="btn" href="caracal/index.html">CARACAL page</a>
-            <a class="btn" href="fleet/index.html">Fleet page</a>
+            <a class="btn" href="caracal/">CARACAL page</a>
+            <a class="btn" href="fleet/">Fleet page</a>
           </div>
         </div>
       </div>
@@ -322,12 +388,12 @@ footer a { color: var(--ink); }
             a watchdog that restarts a player stuck on a black page. Runs on a Raspberry Pi 4 with 1 GB.</p>
           <p>It runs on Docker, set up by Fleet from a zero-touch SD card or with one command; it also works on its
             own, without Fleet.</p>
-          <a class="btn" href="caracal/index.html#install">Ways to install</a>
+          <a class="btn" href="caracal/#install">Ways to install</a>
         </div>
         <figure class="monitor" style="margin:0">
           <div class="bar">caracal · web admin</div>
-          <img src="https://raw.githubusercontent.com/Gelluithor/Caracal/main/docs/caracal.gif" loading="lazy" width="960" height="600"
-               alt="CARACAL web administration: the screen now, freezing an item, the playlist, the notification look and a test notification on the screen">
+          <video controls muted loop playsinline preload="none" width="960" height="600" poster="media/caracal.webp"
+               aria-label="CARACAL web administration: the screen now, freezing an item, the playlist, the notification look and a test notification on the screen"><source src="media/caracal.webm" type="video/webm"></video>
           <figcaption>The node's own admin: what the TV shows now, the playlist and a test notification.</figcaption>
         </figure>
       </div>
@@ -346,8 +412,8 @@ footer a { color: var(--ink); }
       <div class="grid flip">
         <figure class="monitor" style="margin:0">
           <div class="bar">elenvar · live view</div>
-          <img src="https://raw.githubusercontent.com/Gelluithor/Elenvar/main/docs/demo.gif" loading="lazy" width="1120" height="700"
-               alt="Elenvar: the overview, live view from four cameras, an enlarged camera, device detail, the recordings timeline and monitoring">
+          <video controls muted loop playsinline preload="none" width="1120" height="700" poster="media/elenvar.webp"
+               aria-label="Elenvar: the overview, live view from four cameras, an enlarged camera, device detail, the recordings timeline and monitoring"><source src="media/elenvar.webm" type="video/webm"></video>
           <figcaption>Live view from four cameras, the recordings timeline and monitoring of each device.</figcaption>
         </figure>
         <div>
@@ -366,7 +432,7 @@ footer a { color: var(--ink); }
           </div>
           <div class="links">
             <a class="btn primary" href="https://github.com/Gelluithor/Elenvar"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Elenvar on GitHub</a>
-            <a class="btn" href="elenvar/index.html">Elenvar page</a>
+            <a class="btn" href="elenvar/">Elenvar page</a>
             <a class="btn" href="https://github.com/Gelluithor/Elenvar/releases/latest">Release notes</a>
           </div>
         </div>
@@ -386,8 +452,8 @@ footer a { color: var(--ink); }
       <div class="grid">
         <figure class="monitor" style="margin:0">
           <div class="bar">tirnix · diagnostics</div>
-          <img src="https://raw.githubusercontent.com/Gelluithor/Tirnix/main/docs/assets/demo.gif" loading="lazy" width="1240" height="720"
-               alt="Tirnix: overview, processes, diagnostics with findings, history and settings in a terminal">
+          <video controls muted loop playsinline preload="none" width="1240" height="720" poster="media/tirnix.webp"
+               aria-label="Tirnix: overview, processes, diagnostics with findings, history and settings in a terminal"><source src="media/tirnix.webm" type="video/webm"></video>
           <figcaption>Recorded against a synthetic load: CPU burners, a 97&nbsp;% full tmpfs and 30 zombie processes.</figcaption>
         </figure>
         <div>
@@ -403,7 +469,7 @@ footer a { color: var(--ink); }
           </div>
           <div class="links">
             <a class="btn primary" href="https://github.com/Gelluithor/Tirnix"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Tirnix on GitHub</a>
-            <a class="btn" href="tirnix/index.html">Tirnix page</a>
+            <a class="btn" href="tirnix/">Tirnix page</a>
             <a class="btn" href="https://github.com/Gelluithor/Tirnix/releases/latest">.deb and .rpm</a>
           </div>
         </div>
@@ -440,7 +506,7 @@ footer a { color: var(--ink); }
           </div>
           <div class="links">
             <a class="btn primary" href="https://github.com/Gelluithor/Mirian"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Mirian on GitHub</a>
-            <a class="btn" href="mirian/index.html">Mirian page</a>
+            <a class="btn" href="mirian/">Mirian page</a>
             <a class="btn" href="https://github.com/Gelluithor/Mirian/releases/latest">Mirian OS images</a>
           </div>
         </div>
@@ -514,5 +580,6 @@ document.querySelectorAll('.board tbody tr').forEach(function (tr) {
   });
 });
 </script>
+<script src="assets/demo.js"></script>
 </body>
 </html>

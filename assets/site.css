@@ -66,7 +66,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: var(--display-weight); te
 .monitor { background: var(--screen); border-radius: 14px; padding: 10px; margin: 0; }
 .monitor .bar { display: flex; align-items: center; gap: 8px; padding: 2px 6px 10px; font: 400 12px/1 var(--mono); color: var(--screen-muted); }
 .monitor .bar::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.monitor img { border-radius: 6px; width: 100%; height: auto; background: #000; }
+.monitor img, .monitor video { border-radius: 6px; width: 100%; height: auto; background: #000; }
 .monitor figcaption { font-size: 13px; color: var(--screen-muted); padding: 10px 6px 2px; line-height: 1.45; }
 
 /* Sections */
@@ -133,6 +133,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: var(--display-weight); te
 footer { padding-block: 72px 56px; color: var(--muted); font-size: 15px; }
 footer .wrap > div { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 20px; }
 footer a { color: var(--ink); }
+footer .more { flex-basis: 100%; }
 .top nav a.btc { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
 .btc img { width: 18px; height: 18px; }
 .support { display: flex; align-items: center; gap: 16px; margin-top: 64px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 24px; }
@@ -144,3 +145,8 @@ footer a { color: var(--ink); }
 .support .addr a:hover { text-decoration: underline; }
 .support button { font: 600 12px/1 var(--body); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; cursor: pointer; }
 .support button:hover { border-color: #f7931a; }
+
+/* Questions */
+.faq { margin-top: 32px; }
+.faq h3 { font: 600 18px/1.35 var(--body); letter-spacing: 0; text-transform: none; margin: 0 0 8px; }
+.faq p { color: var(--muted); margin: 0; }

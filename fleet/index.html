@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CARACAL Fleet: self-hosted digital signage management</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Self-hosted central management for Raspberry Pi digital signage: monitoring, playlists, schedules and zero-touch installation of every screen. One docker compose up.">
+<meta name="description" content="Self-hosted management for Raspberry Pi and PC digital signage: monitoring, playlists, schedules and zero-touch installation of every screen. Runs on Docker.">
 <meta property="og:title" content="CARACAL Fleet">
 <meta property="og:description" content="Run every signage screen from one place: zero-touch SD cards, schedules, widgets, alerts when a screen dies. Self-hosted, GPL-3.0.">
 <meta property="og:type" content="website">
@@ -18,7 +18,9 @@
 <meta name="twitter:description" content="Run every signage screen from one place: zero-touch SD cards, schedules, widgets, alerts when a screen dies. Self-hosted, GPL-3.0.">
 <meta name="twitter:image" content="https://gelluithor.dev/og/fleet.png">
 <link rel="canonical" href="https://gelluithor.dev/fleet/">
-<link rel="icon" href="https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/docs/brand/caracal.svg">
+<link rel="icon" href="../icons/fleet.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/fleet-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../icons/fleet-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -47,20 +49,76 @@
 .chipgroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 32px; }
 .chipgroups h3 { font-size: 22px; margin: 0 0 12px; }
 </style>
+<link rel="preload" as="image" href="../media/fleet.webp" fetchpriority="high">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://gelluithor.dev/fleet/#app",
+   "name": "CARACAL Fleet",
+   "description": "Self-hosted management for Raspberry Pi and PC digital signage: monitoring, playlists, schedules and zero-touch installation of every screen. Runs on Docker.",
+   "url": "https://gelluithor.dev/fleet/",
+   "image": "https://gelluithor.dev/og/fleet.png",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Linux, Docker",
+   "license": "https://spdx.org/licenses/GPL-3.0-only.html",
+   "downloadUrl": "https://github.com/Gelluithor/Caracal-Fleet/releases/latest",
+   "sameAs": "https://github.com/Gelluithor/Caracal-Fleet",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@id": "https://gelluithor.dev/#author"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gelluithor.dev/#author",
+   "name": "Gelluithor",
+   "url": "https://gelluithor.dev/",
+   "sameAs": [
+    "https://github.com/Gelluithor"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Gelluithor Tools",
+     "item": "https://gelluithor.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "CARACAL Fleet",
+     "item": "https://gelluithor.dev/fleet/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#"><img src="https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/docs/brand/caracal.svg" alt="" width="28" height="28">CARACAL Fleet</a>
+    <a class="mark" href="#"><img src="../icons/fleet.svg" alt="" width="28" height="28">CARACAL Fleet</a>
     <nav aria-label="Page">
       <a href="#features">Features</a>
       <a href="#zero-touch">Zero-touch</a>
       <a href="#api">API</a>
       <a href="#security">Security</a>
       <a href="#start">Install</a>
-      <a href="../caracal/index.html">The node</a>
-      <a href="../index.html">All projects</a>
+      <a href="../caracal/">The node</a>
+      <a href="../">All projects</a>
       <a class="btc" href="#support"><img src="../assets/bitcoin.svg" alt="">Support</a>
     </nav>
   </div>
@@ -79,7 +137,7 @@
         <a class="btn" href="https://github.com/Gelluithor/Caracal-Fleet"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>View on GitHub</a>
       </div>
       <ul class="facts">
-        <li><span>Latest</span><b>4.21.0</b></li>
+        <li><span>Latest</span><b>4.26.0</b></li>
         <li><span>Server</span><b>Docker · amd64, arm64</b></li>
         <li><span>Screens</span><b>Raspberry Pi 4/5 · PC</b></li>
         <li><span>Interface</span><b>EN · CS · SK · DE · PL</b></li>
@@ -89,8 +147,8 @@
     <div class="wrap showcase">
       <figure class="monitor">
         <div class="bar">caracal-fleet · overview</div>
-        <img src="https://raw.githubusercontent.com/Gelluithor/Caracal-Fleet/main/docs/fleet.gif" width="960" height="600"
-             alt="CARACAL Fleet in action: sign-in, the overview, devices and a week of one screen, the screen wall, a global playlist with weather and news widgets, approvals, what plays when, proof of play, the media library and an emergency message">
+        <video controls muted loop playsinline preload="none" width="960" height="600" poster="../media/fleet.webp"
+               aria-label="CARACAL Fleet in action: sign-in, the overview, devices and a week of one screen, the screen wall, a global playlist with weather and news widgets, approvals, what plays when, proof of play, the media library and an emergency message"><source src="../media/fleet.webm" type="video/webm"></video>
         <figcaption>Overview, the screen wall, a global playlist with weather and news widgets, approvals, what plays when, proof of play and an emergency message.</figcaption>
       </figure>
     </div>
@@ -273,6 +331,34 @@
     </div>
   </section>
 
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Common questions</h2>
+      <div class="cols faq">
+        <div>
+          <h3>What do I need to run CARACAL Fleet?</h3>
+          <p>A Linux server with Docker, on amd64 or arm64. A Raspberry Pi works too. One <code>docker compose up -d</code> starts it, and the web interface is on port 8090.</p>
+        </div>
+        <div>
+          <h3>Can it manage screens behind NAT or in another network?</h3>
+          <p>Yes. The agent on each screen opens every connection itself, so the screens need no open ports. Only the SSH console and installation over SSH connect to a screen directly.</p>
+        </div>
+        <div>
+          <h3>How does zero-touch installation work?</h3>
+          <p>Fleet prepares the files for an SD card or a USB stick. You copy them to the boot partition and power the device on. It installs itself and appears in Fleet, usually after 10 to 30 minutes.</p>
+        </div>
+        <div>
+          <h3>How will I know that a screen went down?</h3>
+          <p>Fleet sends a message by e-mail, Microsoft Teams, Slack, Discord, Telegram, ntfy or a webhook, after a delay you choose, and another one when the problem is resolved.</p>
+        </div>
+        <div>
+          <h3>What runs on the screens?</h3>
+          <p>Each screen runs <a href="../caracal/">CARACAL, the open-source signage player</a> for Raspberry Pi 4/5 and PCs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="closing" id="start">
     <div class="wrap">
       <div class="box">
@@ -310,11 +396,13 @@
 <footer>
   <div class="wrap">
     <div>
-      <span>CARACAL Fleet is free software under GPL-3.0, by <a href="../index.html">Gelluithor</a>.</span>
-      <span>Screens run <a href="../caracal/index.html">CARACAL</a>. Issues and ideas: <a href="https://github.com/Gelluithor/Caracal-Fleet/issues">GitHub</a>.</span>
+      <span>CARACAL Fleet is free software under GPL-3.0, by <a href="../">Gelluithor</a>.</span>
+      <span>Screens run <a href="../caracal/">CARACAL</a>. Issues and ideas: <a href="https://github.com/Gelluithor/Caracal-Fleet/issues">GitHub</a>.</span>
+      <span class="more">Other tools: <a href="../caracal/">digital signage for Raspberry Pi</a>, <a href="../elenvar/">Hikvision NVR management</a>, <a href="../tirnix/">Linux monitoring in the terminal</a>, <a href="../mirian/">panel for your own Bitcoin node</a>.</span>
     </div>
   </div>
 </footer>
 <script src="../assets/site.js"></script>
+<script src="../assets/demo.js"></script>
 </body>
 </html>
