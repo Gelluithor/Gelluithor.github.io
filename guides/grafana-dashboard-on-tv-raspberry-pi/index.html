@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to show a Grafana dashboard on a TV with a Raspberry Pi</title>
+<meta name="description" content="Put Grafana dashboards on a TV with a Raspberry Pi: kiosk mode, access without a login, rotating several dashboards and keeping the screen running.">
+<meta property="og:title" content="How to show a Grafana dashboard on a TV with a Raspberry Pi">
+<meta property="og:description" content="Put Grafana dashboards on a TV with a Raspberry Pi: kiosk mode, access without a login, rotating several dashboards and keeping the screen running.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gelluithor.dev/guides/grafana-dashboard-on-tv-raspberry-pi/">
+<meta property="og:image" content="https://gelluithor.dev/og/caracal.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gelluithor.dev/guides/grafana-dashboard-on-tv-raspberry-pi/">
+<link rel="icon" href="../../icons/caracal.svg" type="image/svg+xml">
+<link rel="icon" href="../../icons/caracal-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../../icons/caracal-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../../fonts/big-shoulders-display-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../fonts/public-sans-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../fonts/jetbrains-mono-latin.woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+@font-face { font-family: "Big Shoulders Display"; font-style: normal; font-weight: 700 800; font-display: swap; src: url("../../fonts/big-shoulders-display-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../../fonts/jetbrains-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../../fonts/public-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Display Fallback"; font-weight: 500 800; src: local("Arial Bold"), local("Arial"); size-adjust: 63.01%; ascent-override: 155.53%; descent-override: 33.33%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 400; src: local("Arial"), local("Arial"); size-adjust: 106.30%; ascent-override: 89.37%; descent-override: 21.64%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial"); size-adjust: 100.58%; ascent-override: 94.46%; descent-override: 22.86%; line-gap-override: 0%; }
+:root {
+  --bg: #fbf7f2; --surface: #ffffff; --ink: #17120d; --muted: #6b6157; --line: #eadfd2;
+  --accent: #e0700a; --accent-text: #ae5708; --on-accent: #1a0d00;
+  --screen: #14100c; --screen-ink: #f1ebe4; --screen-muted: #a39888;
+  --display: "Big Shoulders Display", "Display Fallback", "Arial Narrow", sans-serif;
+  --body: "Public Sans", "Body Fallback", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display-case: uppercase; --display-track: .01em; --display-weight: 800;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #110d0a; --surface: #1b1612; --ink: #f2ece5; --muted: #a99d90; --line: #2d251e; --accent: #f98a12; --accent-text: var(--accent); --screen: #1f1913; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #110d0a; --surface: #1b1612; --ink: #f2ece5; --muted: #a99d90; --line: #2d251e; --accent: #f98a12; --accent-text: var(--accent); --screen: #1f1913; color-scheme: dark; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "How to show a Grafana dashboard on a TV with a Raspberry Pi",
+   "description": "Put Grafana dashboards on a TV with a Raspberry Pi: kiosk mode, access without a login, rotating several dashboards and keeping the screen running.",
+   "url": "https://gelluithor.dev/guides/grafana-dashboard-on-tv-raspberry-pi/",
+   "mainEntityOfPage": "https://gelluithor.dev/guides/grafana-dashboard-on-tv-raspberry-pi/",
+   "image": "https://gelluithor.dev/og/caracal.png",
+   "inLanguage": "en",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "Gelluithor",
+    "url": "https://gelluithor.dev/"
+   },
+   "about": {
+    "@id": "https://gelluithor.dev/caracal/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Gelluithor Tools",
+     "item": "https://gelluithor.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://gelluithor.dev/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to show a Grafana dashboard on a TV with a Raspberry Pi",
+     "item": "https://gelluithor.dev/guides/grafana-dashboard-on-tv-raspberry-pi/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../../caracal/"><img src="../../icons/caracal.svg" alt="" width="28" height="28">CARACAL</a>
+    <nav aria-label="Page">
+      <a href="../../caracal/">CARACAL</a>
+      <a href="../">Guides</a>
+      <a href="../../news/">News</a>
+      <a href="../../">All projects</a>
+      <a class="btc" href="#support"><img src="../../assets/bitcoin.svg" alt="">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Gelluithor Tools</a> / <a href="../../guides/">Guides</a></p>
+  <article class="prose">
+    <h1>Show a Grafana dashboard on a TV <em>with a Raspberry Pi</em></h1>
+    <p class="lead">You need a Raspberry Pi, a TV with HDMI and a Grafana the Pi can reach. First the quick way for a single dashboard, then a setup that rotates many of them and looks after itself.</p>
+<h2 id="quick">The quick way: one dashboard in a browser</h2>
+<p>Grafana has a kiosk mode that hides its menus. Add <code>kiosk</code> to the address of the dashboard and open it in a fullscreen Chromium on the Pi's desktop:</p>
+<div class="cmd">
+<header><span>On the Raspberry Pi</span><button type="button" data-copy="c1">Copy</button></header>
+<pre id="c1"><span class="p">$ </span>chromium --kiosk "https://grafana.example/d/abc123/servers?kiosk&amp;refresh=30s"</pre>
+</div>
+<p>On older versions of Raspberry Pi OS the command is <code>chromium-browser</code>. This is enough for one dashboard on a desk. On a wall you soon need more: the browser has to start after a power cut, sign in again when the session ends, switch between dashboards and recover when a page freezes. The rest of this guide sets that up with <a href="../../caracal/">CARACAL</a>, a free signage player.</p>
+
+<h2 id="install">1. Install the player</h2>
+<p>Flash Raspberry Pi OS Lite (64-bit) on the card; a Raspberry Pi 4 or 5 is fine, and so is a PC with Debian or Ubuntu. Then run one command, which installs Docker, the display and CARACAL:</p>
+<div class="cmd">
+<header><span>On the Raspberry Pi</span><button type="button" data-copy="c2">Copy</button></header>
+<pre id="c2"><span class="p">$ </span>curl -fsSL https://raw.githubusercontent.com/Gelluithor/Caracal/main/docker/install.sh | sudo bash</pre>
+</div>
+<p>Open <code>http://&lt;device-ip&gt;:8080</code> on your computer and create the administrator.</p>
+
+<h2 id="access">2. Let the TV see the dashboards</h2>
+<p>A TV has nobody to type a password. There are two ways around that.</p>
+<h3>Anonymous access, for a Grafana inside your network</h3>
+<p>Grafana can show dashboards to visitors who are not signed in. Turn it on in <code>grafana.ini</code> and restart Grafana:</p>
+<div class="cmd">
+<header><span>grafana.ini</span><button type="button" data-copy="c3">Copy</button></header>
+<pre id="c3">[auth.anonymous]
+enabled = true
+org_name = Main Org.
+org_role = Viewer</pre>
+</div>
+<p>With Docker, set the same thing through the environment:</p>
+<div class="cmd">
+<header><span>docker compose</span><button type="button" data-copy="c4">Copy</button></header>
+<pre id="c4">environment:
+  GF_AUTH_ANONYMOUS_ENABLED: "true"
+  GF_AUTH_ANONYMOUS_ORG_NAME: "Main Org."
+  GF_AUTH_ANONYMOUS_ORG_ROLE: "Viewer"</pre>
+</div>
+<p class="note"><b>Who can see it then:</b> everyone who can reach Grafana can view the dashboards of that organization. Do this only on an internal network. If some dashboards are private, put the ones for the TV into an organization of their own.</p>
+<h3>A sign-in, for everything else</h3>
+<p>CARACAL can store a login profile, encrypted on the device, and fill in the sign-in form by itself. Give it a Grafana account with the Viewer role only. This works for dashboards you add one by one as web pages; the collections in the next step need anonymous access.</p>
+
+<h2 id="collection">3. Add the dashboards</h2>
+<p><b>One dashboard:</b> add its address to the playlist as a web page. Include <code>?kiosk</code> in the address.</p>
+<p><b>Many dashboards:</b> give each one the same tag in Grafana, for example <code>tv</code>. In the CARACAL playlist choose <em>Grafana by tag</em> and fill in:</p>
+<ul>
+<li>the address of Grafana, such as <code>https://grafana.example</code>,</li>
+<li>the tag,</li>
+<li>the time per dashboard; 60 seconds is the default,</li>
+<li><em>Grafana kiosk mode</em>, which hides the menus and bars.</li>
+</ul>
+<p><em>Try the tag</em> lists the dashboards it finds before you save. When someone tags another dashboard later, it joins the rotation without any change on the TV.</p>
+
+<h2 id="readable">4. Make it readable from across the room</h2>
+<ul>
+<li><b>Zoom:</b> raise the zoom of the item until you can read the numbers from where people stand.</li>
+<li><b>Fewer panels:</b> four to six large panels say more on a TV than twenty small ones. They also need less memory, which matters on a Pi with 1 GB.</li>
+<li><b>Dark theme:</b> CARACAL can open Grafana in its dark theme, for the whole device or for one item.</li>
+<li><b>Long dashboards:</b> an item can start scrolled down. Set the position on the live picture of the screen.</li>
+</ul>
+
+<h2 id="problems">When something does not work</h2>
+<h3>The TV shows the Grafana sign-in page</h3>
+<p>Anonymous access is off, or the dashboard is in another organization than the one in <code>org_name</code>. Open the address in a private browser window: you should see what the TV sees.</p>
+<h3>The tag finds no dashboards</h3>
+<p>Check the spelling of the tag first. Then open <code>https://grafana.example/api/search?tag=tv</code> in a private window. If it returns an empty list or an error, anonymous visitors cannot see those dashboards.</p>
+<h3>The Pi is slow or the page goes black</h3>
+<p>Split a heavy dashboard into two and shorten its time range. CARACAL restarts the player when a website keeps the screen black for five minutes.</p>
+    <h2 id="next">Where to go next</h2>
+    <ul>
+      <li><a href="../../caracal/">CARACAL: digital signage for Raspberry Pi</a></li>
+      <li><a href="../../fleet/">CARACAL Fleet: manage many screens from one place</a></li>
+      <li><a href="../">All guides</a></li>
+    </ul>
+  </article>
+</main>
+
+<div class="wrap">
+  <aside class="support" id="support" aria-label="Support with Bitcoin">
+    <img src="../../assets/bitcoin.svg" alt="">
+    <div>
+      <p>These tools are free. If they are useful to you, you can support their development with Bitcoin.</p>
+      <p class="addr"><a href="bitcoin:bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x" id="btc">bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x</a> <button type="button" data-copy="btc">Copy</button></p>
+      <details><summary>Show QR code</summary><img src="../../assets/bitcoin-qr.svg" alt="QR code with the Bitcoin address" width="180" height="180" loading="lazy"></details>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span>Built and maintained by <a href="../../">Gelluithor</a> in the Czech Republic.</span>
+      <span><a href="../../guides/">Guides</a> · <a href="../../news/">News</a> · <a href="https://github.com/Gelluithor">GitHub</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to view multiple Hikvision NVRs on one web page</title>
+<meta name="description" content="See cameras from several Hikvision NVRs in one browser window: prepare the recorders, run a self-hosted server with Docker and fix the usual video problems.">
+<meta property="og:title" content="How to view multiple Hikvision NVRs on one web page">
+<meta property="og:description" content="See cameras from several Hikvision NVRs in one browser window: prepare the recorders, run a self-hosted server with Docker and fix the usual video problems.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://gelluithor.dev/guides/multiple-hikvision-nvr-one-page/">
+<meta property="og:image" content="https://gelluithor.dev/og/elenvar.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gelluithor.dev/guides/multiple-hikvision-nvr-one-page/">
+<link rel="icon" href="../../icons/elenvar.svg" type="image/svg+xml">
+<link rel="icon" href="../../icons/elenvar-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../../icons/elenvar-180.png">
+<link rel="preload" as="font" type="font/woff2" href="../../fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../../fonts/ibm-plex-mono-latin.woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+@font-face { font-family: "Archivo"; font-style: normal; font-weight: 400 800; font-stretch: 62% 125%; font-display: swap; src: url("../../fonts/archivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/ibm-plex-mono-symbols2.woff2") format("woff2"); unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/ibm-plex-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/ibm-plex-mono-symbols2-600.woff2") format("woff2"); unicode-range: U+2000-2001, U+2004-2008, U+200A, U+23B8-23BD, U+2500-259F; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../../fonts/ibm-plex-mono-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Display Fallback"; font-weight: 500 800; src: local("Arial Bold"), local("Arial"); size-adjust: 128.43%; ascent-override: 68.52%; descent-override: 16.35%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 400; src: local("Arial"), local("Arial"); size-adjust: 99.83%; ascent-override: 88.16%; descent-override: 21.04%; line-gap-override: 0%; }
+@font-face { font-family: "Body Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial"); size-adjust: 97.45%; ascent-override: 90.30%; descent-override: 21.55%; line-gap-override: 0%; }
+:root {
+  --bg: #f3f4f6; --surface: #ffffff; --ink: #101c2f; --muted: #556074; --line: #d9dee6;
+  --accent: #9c7417; --accent-text: #8b6714; --on-accent: #0a0f16;
+  --screen: #0a0f16; --screen-ink: #e8eaee; --screen-muted: #8b95a6;
+  --display: "Archivo", "Display Fallback", "Helvetica Neue", Arial, sans-serif;
+  --body: "Archivo", "Body Fallback", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --display-case: uppercase; --display-track: .06em; --display-weight: 800;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0a0f16; --surface: #111925; --ink: #e8eaee; --muted: #98a2b3; --line: #1f2a3a; --accent: #d9b25c; --accent-text: var(--accent); --screen: #0e1420; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0a0f16; --surface: #111925; --ink: #e8eaee; --muted: #98a2b3; --line: #1f2a3a; --accent: #d9b25c; --accent-text: var(--accent); --screen: #0e1420; color-scheme: dark; }
+h1, h2, h3, .mark { font-stretch: 125%; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "headline": "How to view multiple Hikvision NVRs on one web page",
+   "description": "See cameras from several Hikvision NVRs in one browser window: prepare the recorders, run a self-hosted server with Docker and fix the usual video problems.",
+   "url": "https://gelluithor.dev/guides/multiple-hikvision-nvr-one-page/",
+   "mainEntityOfPage": "https://gelluithor.dev/guides/multiple-hikvision-nvr-one-page/",
+   "image": "https://gelluithor.dev/og/elenvar.png",
+   "inLanguage": "en",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "Gelluithor",
+    "url": "https://gelluithor.dev/"
+   },
+   "about": {
+    "@id": "https://gelluithor.dev/elenvar/#app"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Gelluithor Tools",
+     "item": "https://gelluithor.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://gelluithor.dev/guides/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "How to view multiple Hikvision NVRs on one web page",
+     "item": "https://gelluithor.dev/guides/multiple-hikvision-nvr-one-page/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="doc">
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../../elenvar/"><img src="../../icons/elenvar.svg" alt="" width="28" height="28">Elenvar</a>
+    <nav aria-label="Page">
+      <a href="../../elenvar/">Elenvar</a>
+      <a href="../">Guides</a>
+      <a href="../../news/">News</a>
+      <a href="../../">All projects</a>
+      <a class="btc" href="#support"><img src="../../assets/bitcoin.svg" alt="">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../../">Gelluithor Tools</a> / <a href="../../guides/">Guides</a></p>
+  <article class="prose">
+    <h1>View several Hikvision NVRs <em>on one web page</em></h1>
+    <p class="lead">Every Hikvision recorder has its own web page, its own sign-in and its own camera grid. This guide puts the cameras from all of them into one grid in the browser, on a server of your own.</p>
+<h2 id="need">What you need</h2>
+<p>If you have a single NVR, its own web interface does the job and you can stop here. With two or more, <a href="../../elenvar/">Elenvar</a> connects to all of them and shows their cameras together. It is free, and it runs on:</p>
+<ul>
+<li>any Linux server or computer with Docker and Compose v2, amd64 or arm64,</li>
+<li>a network from which the server reaches each recorder on HTTP (80 or 443) and RTSP (554).</li>
+</ul>
+<p>The recorders need no ports open to the internet. Only the server talks to them; your browser talks to the server.</p>
+
+<h2 id="prepare">1. Prepare each recorder</h2>
+<ol>
+<li><b>Turn on ISAPI.</b> On newer firmware it is under <em>Configuration → Network → Advanced → Integration Protocol → Enable Hikvision-CGI / ISAPI</em>.</li>
+<li><b>Create a separate user.</b> Do not use the recorder's admin account. The user needs remote live view and playback. Add parameter configuration and reboot only if you want to change streams or restart the recorder from the same page.</li>
+<li><b>Set the substream to H.264.</b> A grid uses the small substream of each camera, and every browser plays H.264. You can also do this later from Elenvar.</li>
+<li><b>Set the time from NTP.</b> Recordings are found by the recorder's clock, so a wrong clock means you look in the wrong place.</li>
+</ol>
+
+<h2 id="install">2. Start the server</h2>
+<div class="cmd">
+<header><span>On the server</span><button type="button" data-copy="c1">Copy</button></header>
+<pre id="c1"><span class="p">$ </span>git clone https://github.com/Gelluithor/Elenvar.git &amp;&amp; cd Elenvar
+<span class="p">$ </span>cp .env.example .env    <span class="c"># set ELENVAR_DOMAIN to the address you will open</span>
+<span class="p">$ </span>docker compose pull &amp;&amp; docker compose up -d
+<span class="p">$ </span>docker compose logs app | grep -A3 "Administrator account"</pre>
+</div>
+<p>The last command prints the password of the first administrator. Open <code>https://&lt;ELENVAR_DOMAIN&gt;</code>, sign in as <code>admin</code>, set up two-factor sign-in and choose a new password. On a local network the browser warns about the certificate the first time, because the server issued it itself.</p>
+<p>No recorder at hand? The <a href="../../elenvar/#demo">demo with simulated recorders</a> shows the same thing on your computer.</p>
+
+<h2 id="add">3. Add the recorders and build the grid</h2>
+<p>Add each NVR under <em>Devices</em> with its address and the user from step 1. Then open the live view, choose a grid of 1, 4, 9 or 16 tiles and drag cameras into it. They can come from different recorders.</p>
+<p>The grid plays substreams to save bandwidth. When you enlarge a tile, it switches to the main stream.</p>
+
+<h2 id="more">What else one page makes easier</h2>
+<ul>
+<li><b>Recordings:</b> a timeline you can click, with download of the part you need.</li>
+<li><b>Alerts:</b> an e-mail or a webhook when a recorder, a camera or a disk fails. Without it you often learn about a dead camera only when you need its recording.</li>
+<li><b>Roles:</b> a viewer sees live video, an operator also recordings, and only an administrator can change devices.</li>
+</ul>
+
+<h2 id="problems">When something does not work</h2>
+<h3>The picture stays black, but previews work</h3>
+<p>The camera probably sends H.265. Firefox does not play it at all, and Chrome, Edge and Safari only with support in the hardware. Set the substream to H.264 under <em>Devices → device → Stream</em>, or turn on <em>Convert video to H.264</em>, which uses the server's CPU.</p>
+<h3>Wrong user name or password, although it is right</h3>
+<p>Some older firmware offers an RTSP sign-in that a direct connection cannot use. Leave <em>Video connection</em> on <em>Automatic</em>; Elenvar then reads the video another way. <em>Devices → device → Test video</em> shows what the recorder offers.</p>
+<h3>The recorder does not answer</h3>
+<p>Check from the server, not from your computer, that ports 80 or 443 and 554 are reachable. Cameras are often in a separate VLAN that the server has no route to.</p>
+<h3>An analog DVR shows no camera states</h3>
+<p>ISAPI does not report them reliably for analog channels. For those only the availability of the recorder and its disks is watched.</p>
+
+<h2 id="safety">Keep it off the internet</h2>
+<p>Do not forward ports to the recorders, and do not publish the server unless you have to. To watch from elsewhere, connect to your network through a VPN first.</p>
+    <h2 id="next">Where to go next</h2>
+    <ul>
+      <li><a href="../../elenvar/">Elenvar: Hikvision NVR management</a></li>
+      <li><a href="../../caracal/">CARACAL: show camera streams on a TV</a></li>
+      <li><a href="../">All guides</a></li>
+    </ul>
+  </article>
+</main>
+
+<div class="wrap">
+  <aside class="support" id="support" aria-label="Support with Bitcoin">
+    <img src="../../assets/bitcoin.svg" alt="">
+    <div>
+      <p>These tools are free. If they are useful to you, you can support their development with Bitcoin.</p>
+      <p class="addr"><a href="bitcoin:bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x" id="btc">bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x</a> <button type="button" data-copy="btc">Copy</button></p>
+      <details><summary>Show QR code</summary><img src="../../assets/bitcoin-qr.svg" alt="QR code with the Bitcoin address" width="180" height="180" loading="lazy"></details>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span>Built and maintained by <a href="../../">Gelluithor</a> in the Czech Republic.</span>
+      <span><a href="../../guides/">Guides</a> · <a href="../../news/">News</a> · <a href="https://github.com/Gelluithor">GitHub</a></span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
