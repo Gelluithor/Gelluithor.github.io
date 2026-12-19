@@ -209,14 +209,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--caracal); outli
 footer { padding-block: 56px 64px; color: var(--muted); font-size: 15px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 20px; }
 footer a { color: var(--ink); }
-.tip { flex-basis: 100%; font-size: 14px; }
-.tip summary { width: fit-content; cursor: pointer; }
-.tip summary:hover { color: var(--ink); }
-.tip summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
-.tip p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 0; }
-.tip a { font: 400 13px/1.5 var(--mono); overflow-wrap: anywhere; min-width: 0; text-decoration: none; }
-.tip a:hover { text-decoration: underline; }
-.tip button { font: 600 12px/1 var(--body); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; cursor: pointer; }
+.top nav a.btc { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.btc img { width: 18px; height: 18px; }
+.support { display: flex; align-items: center; gap: 16px; margin-top: 64px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; scroll-margin-top: 24px; }
+.support > img { width: 40px; height: 40px; flex: none; }
+.support div { min-width: 0; }
+.support p { margin: 0; }
+.support .addr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 6px; }
+.support .addr a { font: 400 14px/1.5 var(--mono); overflow-wrap: anywhere; min-width: 0; text-decoration: none; }
+.support .addr a:hover { text-decoration: underline; }
+.support button { font: 600 12px/1 var(--body); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; cursor: pointer; }
+.support button:hover { border-color: #f7931a; }
 
 </style>
 </head>
@@ -231,6 +234,7 @@ footer a { color: var(--ink); }
       <a href="#tirnix">Tirnix</a>
       <a href="#mirian">Mirian</a>
       <a href="https://github.com/Gelluithor">GitHub</a>
+      <a class="btc" href="#support"><img src="assets/bitcoin.svg" alt="">Support</a>
     </nav>
   </div>
 </header>
@@ -468,14 +472,20 @@ footer a { color: var(--ink); }
   </section>
 </main>
 
+<div class="wrap">
+  <aside class="support" id="support" aria-label="Support with Bitcoin">
+    <img src="assets/bitcoin.svg" alt="">
+    <div>
+      <p>These tools are free. If they are useful to you, you can support their development with Bitcoin.</p>
+      <p class="addr"><a href="bitcoin:bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x" id="btc">bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x</a> <button type="button" data-copy="btc">Copy</button></p>
+    </div>
+  </aside>
+</div>
+
 <footer>
   <div class="wrap">
     <span>Built and maintained by <a href="https://github.com/Gelluithor">Gelluithor</a> in the Czech Republic.</span>
     <span>Issues and ideas are welcome on each project's GitHub.</span>
-    <details class="tip">
-      <summary>Support with Bitcoin</summary>
-      <p><a href="bitcoin:bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x" id="btc">bc1qz9mavyjmezm4ea58qvsqgsz64d0f86x980cx2x</a> <button type="button" data-copy="btc">Copy</button></p>
-    </details>
   </div>
 </footer>
 
