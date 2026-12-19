@@ -162,6 +162,9 @@ footer .more { flex-basis: 100%; }
 .prose h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.04; margin: 0 0 20px; }
 .prose h1 em { font-style: normal; color: var(--accent-text, var(--accent)); }
 .prose .lead { max-width: none; }
+.prose .byline { display: flex; align-items: center; gap: 8px; margin: 0 0 20px; font-size: 15px; color: var(--muted); }
+.byline img { width: 32px; height: 32px; border-radius: 50%; }
+.byline a { color: var(--ink); }
 .prose h2 { font-size: clamp(25px, 3.4vw, 34px); line-height: 1.1; margin: 52px 0 14px; scroll-margin-top: 16px; }
 .prose h3 { font: 600 18px/1.35 var(--body); letter-spacing: 0; text-transform: none; margin: 26px 0 6px; }
 .prose p, .prose ul, .prose ol { margin: 0 0 16px; }
