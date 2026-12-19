@@ -8,4 +8,4 @@ Website of the projects by Gelluithor: https://gelluithor.dev
 - [Tirnix](https://gelluithor.dev/tirnix/) – terminal UI for monitoring and diagnosing Linux systems
 - [Mirian](https://gelluithor.dev/mirian/) – self-hosted panel for your own Bitcoin node (Bitcoin Core + electrs), also as Mirian OS
 
-Static HTML, no build step. Demo GIFs are loaded from each project's repository.
+Static HTML, no build step. Demo videos (`media/`) are made from the GIFs in each project's repository; the fonts in `fonts/` are licensed under the SIL Open Font License.
