@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mirian: self-hosted panel for your own Bitcoin node</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="A calm, self-hosted panel for your own Bitcoin node. Install, watch, update and run Bitcoin Core and electrs on any Linux server from one small binary, or write Mirian OS to a PC or a Raspberry Pi.">
+<meta name="description" content="Self-hosted panel for your own Bitcoin node. Install, monitor and update Bitcoin Core and electrs on a Linux server, or run Mirian OS on a PC or Raspberry Pi.">
 <meta property="og:title" content="Mirian: a calm panel for your own Bitcoin node">
 <meta property="og:description" content="Install, watch and update Bitcoin Core and electrs from the browser. Every download verified against pinned signatures, no wallet, no keys, no Docker stack. Or start from Mirian OS on a PC or a Raspberry Pi.">
 <meta property="og:type" content="website">
@@ -18,7 +18,9 @@
 <meta name="twitter:description" content="Install, watch and update Bitcoin Core and electrs from the browser. Every download verified against pinned signatures, no wallet, no keys, no Docker stack. Or start from Mirian OS on a PC or a Raspberry Pi.">
 <meta name="twitter:image" content="https://gelluithor.dev/og/mirian.png">
 <link rel="canonical" href="https://gelluithor.dev/mirian/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fbcf5a'/%3E%3Cstop offset='.55' stop-color='%23f2a93b'/%3E%3Cstop offset='1' stop-color='%23e5861a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3Cpolygon points='16,8 22.9,12 22.9,20 16,24 9.1,20 9.1,12' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="../icons/mirian.svg" type="image/svg+xml">
+<link rel="icon" href="../icons/mirian-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../icons/mirian-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -80,6 +82,61 @@
 .never li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; background: var(--surface); color: var(--muted); }
 .never li::before { content: "no "; color: var(--accent); font-weight: 600; }
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://gelluithor.dev/mirian/#app",
+   "name": "Mirian",
+   "description": "Self-hosted panel for your own Bitcoin node. Install, monitor and update Bitcoin Core and electrs on a Linux server, or run Mirian OS on a PC or Raspberry Pi.",
+   "url": "https://gelluithor.dev/mirian/",
+   "image": "https://gelluithor.dev/og/mirian.png",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "Linux",
+   "license": "https://spdx.org/licenses/AGPL-3.0-or-later.html",
+   "downloadUrl": "https://github.com/Gelluithor/Mirian/releases/latest",
+   "sameAs": "https://github.com/Gelluithor/Mirian",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@id": "https://gelluithor.dev/#author"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gelluithor.dev/#author",
+   "name": "Gelluithor",
+   "url": "https://gelluithor.dev/",
+   "sameAs": [
+    "https://github.com/Gelluithor"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Gelluithor Tools",
+     "item": "https://gelluithor.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mirian",
+     "item": "https://gelluithor.dev/mirian/"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
@@ -91,7 +148,7 @@
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#install">Install</a>
-      <a href="../index.html">All projects</a>
+      <a href="../">All projects</a>
       <a class="btc" href="#support"><img src="../assets/bitcoin.svg" alt="">Support</a>
     </nav>
   </div>
@@ -110,7 +167,7 @@
         <a class="btn" href="https://github.com/Gelluithor/Mirian"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
       </div>
       <ul class="facts">
-        <li><span>Latest</span><b>0.3.0</b></li>
+        <li><span>Latest</span><b>0.3.1</b></li>
         <li><span>Runs as</span><b>two small services</b></li>
         <li><span>Arch</span><b>x86_64 · aarch64</b></li>
         <li><span>Get it as</span><b>install.sh · .deb · .rpm · Mirian OS</b></li>
@@ -274,8 +331,8 @@
             Your configuration stays across upgrades.</p>
           <div class="cmd">
             <header><span>Debian, Ubuntu · Rocky, RHEL</span><button type="button" data-copy="pkg">Copy</button></header>
-            <pre id="pkg"><span class="p">$ </span>sudo apt install ./mirian_0.3.0_amd64.deb
-<span class="p">$ </span>sudo dnf install ./mirian-0.3.0-1.x86_64.rpm</pre>
+            <pre id="pkg"><span class="p">$ </span>sudo apt install ./mirian_0.3.1_amd64.deb
+<span class="p">$ </span>sudo dnf install ./mirian-0.3.1-1.x86_64.rpm</pre>
           </div>
         </div>
       </div>
@@ -301,6 +358,34 @@
     </div>
   </section>
 
+  <section class="section" id="faq">
+    <div class="wrap">
+      <h2>Common questions</h2>
+      <div class="cols faq">
+        <div>
+          <h3>Can I use Mirian with a node I already run?</h3>
+          <p>Yes. Mirian finds a Bitcoin Core and electrs that are already running on the server, or installs them for you.</p>
+        </div>
+        <div>
+          <h3>Does it need Docker?</h3>
+          <p>No. Mirian runs as two small systemd services on Debian 12+, Ubuntu 24.04+ or Rocky and RHEL 9+.</p>
+        </div>
+        <div>
+          <h3>Can I run it on a Raspberry Pi?</h3>
+          <p>Yes. Mirian supports arm64, including the Raspberry Pi 5, and Mirian OS is a ready image for a PC or a Raspberry Pi.</p>
+        </div>
+        <div>
+          <h3>Does Mirian hold my bitcoin or my keys?</h3>
+          <p>No. It has no wallet and no private keys. You connect a wallet such as Sparrow or Electrum to your own node, on your network or over Tor.</p>
+        </div>
+        <div>
+          <h3>Is it ready for everyday use?</h3>
+          <p>Mirian is young software and has not had an outside security review yet. Try it on signet or on a node you can afford to restart before you rely on it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="closing">
     <div class="wrap">
       <div class="box">
@@ -308,7 +393,7 @@
           <h2>Run your own node without babysitting it</h2>
           <p>Mirian tells you when something needs you, and stays quiet when nothing does.</p>
           <div class="actions">
-            <a class="btn primary" href="https://github.com/Gelluithor/Mirian/releases/latest">Download 0.3.0</a>
+            <a class="btn primary" href="https://github.com/Gelluithor/Mirian/releases/latest">Download 0.3.1</a>
             <a class="btn" href="https://github.com/Gelluithor/Mirian/blob/main/docs/GUIDE.md">User guide</a>
           </div>
         </div>
@@ -337,8 +422,9 @@
 <footer>
   <div class="wrap">
     <div>
-      <span>Mirian is free software under AGPL-3.0-or-later, by <a href="../index.html">Gelluithor</a>.</span>
+      <span>Mirian is free software under AGPL-3.0-or-later, by <a href="../">Gelluithor</a>.</span>
       <span>Something missing for your node? <a href="https://github.com/Gelluithor/Mirian/issues">Open an issue</a>.</span>
+      <span class="more">Other tools: <a href="../caracal/">digital signage for Raspberry Pi</a>, <a href="../fleet/">digital signage management</a>, <a href="../elenvar/">Hikvision NVR management</a>, <a href="../tirnix/">Linux monitoring in the terminal</a>.</span>
     </div>
   </div>
 </footer>
