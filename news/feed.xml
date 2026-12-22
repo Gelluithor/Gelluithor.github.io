@@ -7,6 +7,20 @@
   <language>en</language>
   <atom:link href="https://gelluithor.dev/news/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>CARACAL 5.2.0</title>
+    <link>https://github.com/Gelluithor/Caracal/releases/tag/v5.2.0</link>
+    <guid>https://github.com/Gelluithor/Caracal/releases/tag/v5.2.0</guid>
+    <pubDate>Tue, 22 Dec 2026 09:46:06 +0000</pubDate>
+    <description>Notifications read aloud can be understood now: a new natural voice, and every text is read by a voice of its own language</description>
+  </item>
+  <item>
+    <title>CARACAL Fleet 5.1.1</title>
+    <link>https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v5.1.1</link>
+    <guid>https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v5.1.1</guid>
+    <pubDate>Tue, 22 Dec 2026 09:40:24 +0000</pubDate>
+    <description>Texts for the new voice of CARACAL 5.2, which recognizes the language of a notification and downloads the natural voice by itself</description>
+  </item>
+  <item>
     <title>CARACAL 5.1.0</title>
     <link>https://github.com/Gelluithor/Caracal/releases/tag/v5.1.0</link>
     <guid>https://github.com/Gelluithor/Caracal/releases/tag/v5.1.0</guid>
@@ -201,20 +215,6 @@
     <guid>https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.20.0</guid>
     <pubDate>Fri, 23 Oct 2026 17:46:26 +0000</pubDate>
     <description>A new page puts a full-screen message (evacuation, an outage) on all screens or on chosen locations, groups and devices with one click. It shows right away, for a set time or until it is ended, and then the playlists go on by themselves</description>
-  </item>
-  <item>
-    <title>CARACAL 2026.10.23.1</title>
-    <link>https://github.com/Gelluithor/Caracal/releases/tag/v2026.10.23.1</link>
-    <guid>https://github.com/Gelluithor/Caracal/releases/tag/v2026.10.23.1</guid>
-    <pubDate>Fri, 23 Oct 2026 17:44:53 +0000</pubDate>
-    <description>The node keeps what the screen showed and for how long (one record per item on the screen, kept for 90 days). CARACAL Fleet collects it through GET /api/fleet/v1/plays</description>
-  </item>
-  <item>
-    <title>Tirnix 0.1.0</title>
-    <link>https://github.com/Gelluithor/Tirnix/releases/tag/v0.1.0</link>
-    <guid>https://github.com/Gelluithor/Tirnix/releases/tag/v0.1.0</guid>
-    <pubDate>Fri, 23 Oct 2026 14:00:24 +0000</pubDate>
-    <description>The first release of Tirnix: a lightweight terminal UI that monitors a Linux system, spots common problems and explains how to confirm them</description>
   </item>
 </channel>
 </rss>
