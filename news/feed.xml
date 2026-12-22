@@ -7,6 +7,13 @@
   <language>en</language>
   <atom:link href="https://gelluithor.dev/news/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>CARACAL 5.2.1</title>
+    <link>https://github.com/Gelluithor/Caracal/releases/tag/v5.2.1</link>
+    <guid>https://github.com/Gelluithor/Caracal/releases/tag/v5.2.1</guid>
+    <pubDate>Tue, 22 Dec 2026 11:03:11 +0000</pubDate>
+    <description>A notification with a sound is read aloud again</description>
+  </item>
+  <item>
     <title>CARACAL 5.2.0</title>
     <link>https://github.com/Gelluithor/Caracal/releases/tag/v5.2.0</link>
     <guid>https://github.com/Gelluithor/Caracal/releases/tag/v5.2.0</guid>
@@ -208,13 +215,6 @@
     <guid>https://github.com/Gelluithor/Tirnix/releases/tag/v0.2.0</guid>
     <pubDate>Fri, 23 Oct 2026 17:54:43 +0000</pubDate>
     <description>Tirnix 0.2.0 makes the diagnostics answer the next question you would ask: not just that something is wrong, but where it happens and which process is behind it</description>
-  </item>
-  <item>
-    <title>CARACAL Fleet 4.20.0</title>
-    <link>https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.20.0</link>
-    <guid>https://github.com/Gelluithor/Caracal-Fleet/releases/tag/v4.20.0</guid>
-    <pubDate>Fri, 23 Oct 2026 17:46:26 +0000</pubDate>
-    <description>A new page puts a full-screen message (evacuation, an outage) on all screens or on chosen locations, groups and devices with one click. It shows right away, for a set time or until it is ended, and then the playlists go on by themselves</description>
   </item>
 </channel>
 </rss>
